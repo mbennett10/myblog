@@ -5,5 +5,8 @@
       <a href="{{ link.url }}">{% if link.label == 'Email' %}{{ ui.email }}{% else %}{{ link.label }}{% endif %}</a>
     {% endfor %}
     <a href="{{ ui.feed | relative_url }}">RSS</a>
+    {% if analytics_enabled %}
+      <button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>{{ ui.cookies }}</button>
+    {% endif %}
   </nav>
 </div>

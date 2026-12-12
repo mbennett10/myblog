@@ -1,4 +1,9 @@
 en-CA:
+  cookies: Cookie settings
+  question: May I use Google Analytics?
+  details: Analytics cookies help me understand which articles people read. If you accept, Google receives page visits and browser information. You can change your choice in the footer.
+  accept: Accept
+  decline: Decline
   home: /
   about: /about/
   writing: Writing
@@ -16,6 +21,11 @@ en-CA:
   switch: Français
   other: fr-CA
 fr-CA:
+  cookies: Gestion des témoins
+  question: Puis-je utiliser Google Analytics?
+  details: Les témoins d’analyse m’aident à savoir quels articles sont lus. Si vous acceptez, Google reçoit des renseignements sur les pages consultées et votre navigateur. Vous pouvez changer d’avis au bas de la page.
+  accept: Accepter
+  decline: Refuser
   home: /fr/
   about: /fr/a-propos/
   writing: Articles

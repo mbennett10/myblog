@@ -1,0 +1,11 @@
+<section id="analytics-choice" class="wrap" aria-labelledby="analytics-question" tabindex="-1" hidden>
+  <div>
+    <strong id="analytics-question">{{ ui.question }}</strong>
+    <p>{{ ui.details }}</p>
+  </div>
+  <div class="choices">
+    <button type="button" data-choice="yes">{{ ui.accept }}</button>
+    <button type="button" data-choice="no">{{ ui.decline }}</button>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/analytics.js' | relative_url }}" data-id="{{ ga_id | escape }}" data-origin="{{ site.url | escape }}"></script>

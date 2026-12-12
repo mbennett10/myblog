@@ -44,3 +44,6 @@ defaults:
       type: posts
     values:
       layout: single
+
+# GA4 web stream for both languages. Leave empty to disable analytics.
+ga4_measurement_id: "G-FSTW5C22KS"
