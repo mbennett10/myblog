@@ -64,8 +64,8 @@ func card(_ name: String, _ label: String, _ lines: [String], _ size: CGFloat, d
 }
 
 try card("matt-bennett", "ENGLISH  /  FRANÇAIS", ["Matt Bennett"], 98)
-try card("home-en", "PERSONAL BLOG", ["Hi, I’m Matt."], 102)
-try card("home-fr", "BLOGUE PERSONNEL", ["Salut, c’est Matt."], 81)
+try card("home-en", "MARKETING · MINISTRY · LIFE", ["Hi, I’m Matt."], 102)
+try card("home-fr", "MARKETING · MINISTÈRE · VIE", ["Salut, c’est Matt."], 81)
 try card("about-en", "ABOUT ME", ["Marketing and", "*ministry."], 86)
 try card("about-fr", "À PROPOS DE MOI", ["Marketing et", "*ministère."], 86)
 try card("welcome-en", "FIRST POST", ["Hello, and", "*welcome."], 94)
