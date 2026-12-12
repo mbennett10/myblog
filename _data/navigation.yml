@@ -1,4 +1,8 @@
 en-CA:
+  guide: Reading guide
+  minute: 1-minute read
+  minutes: "%n-minute read"
+  sections: In this article
   discussion: Join the conversation
   invitation: What do you think? I’d love to hear from you.
   load: Show replies
@@ -37,6 +41,10 @@ en-CA:
   switch: Français
   other: fr-CA
 fr-CA:
+  guide: Guide de lecture
+  minute: 1 minute de lecture
+  minutes: "%n minutes de lecture"
+  sections: Dans cet article
   discussion: Participez à la discussion
   invitation: Qu’en pensez-vous? J’aimerais vous lire.
   load: Voir les réponses

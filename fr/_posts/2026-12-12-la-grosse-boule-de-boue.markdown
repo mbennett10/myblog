@@ -6,6 +6,7 @@ locale: fr-CA
 date: 2026-12-12 13:46:26 -0600
 title: "Est-il temps de repartir à neuf? L’Église et la grosse boule de boue"
 description: Ce que vingt ans de ministère pastoral m’ont appris sur l’Église et pourquoi je commence à remettre en question certaines de nos convictions les plus profondes.
+takeaway: Si on implantait une Église aujourd’hui, qu’est-ce qu’on garderait? Je réfléchis à la façon dont de bonnes idées deviennent des obligations et à notre choix de bâtir Church Next Door autour de repas entre voisins.
 categories: [implantation-eglise]
 series: Church Next Door
 series_order: 1

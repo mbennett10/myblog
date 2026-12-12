@@ -9,6 +9,7 @@ layout: default
       <div class="label">{% include date.html date=page.date %}</div>
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
+    {% if page.collection == 'posts' %}{% include reading-guide.html %}{% endif %}
     {{ content }}
   </article>
   {% if page.collection == 'posts' %}

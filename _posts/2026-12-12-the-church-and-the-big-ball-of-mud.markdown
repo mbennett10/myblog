@@ -6,6 +6,7 @@ layout: single
 date: 2026-12-12 13:46:26 -0600
 title: "Is It Time to Start Over? The Church and the Big Ball of Mud"
 description: "What twenty years of pastoral ministry taught me about the church—and why I'm beginning to question some of our most basic assumptions."
+takeaway: What would we keep if we were starting a church today? I look at how good ideas can become obligations and why we’re starting Church Next Door around neighbours and shared meals.
 categories: [church-planting]
 series: Church Next Door
 series_order: 1

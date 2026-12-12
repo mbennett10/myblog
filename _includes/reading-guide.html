@@ -1,0 +1,20 @@
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200.0 | round | at_least: 1 %}
+{% capture sections %}{% include toc.html html=content h_min=2 h_max=3 ordered=true sanitize=true skip_no_ids=true %}{% endcapture %}
+<aside class="reading-guide" aria-label="{{ ui.guide }}">
+  <div class="reading-time">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 6.5V12l3.5 2"/>
+    </svg>
+    {% if minutes == 1 %}{{ ui.minute }}{% else %}{{ ui.minutes | replace: '%n', minutes }}{% endif %}
+  </div>
+  {% assign overview = page.takeaway | default: page.description %}
+  {% if overview %}<p>{{ overview | escape }}</p>{% endif %}
+  {% if sections contains '<li' %}
+    <details open>
+      <summary>{{ ui.sections }}</summary>
+      <nav aria-label="{{ ui.sections }}">{{ sections }}</nav>
+    </details>
+  {% endif %}
+</aside>
