@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: single
 title:  "Hello, and Welcome "
 date:   2026-02-08 11:49:36 -0600
 categories: update
