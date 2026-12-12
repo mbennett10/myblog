@@ -1,18 +1,21 @@
 ---
 layout: single
-title: About
+title: About me
+description: Matt Bennett writes about marketing, personal finance, and what makes an idea click, drawing on his work in Ontario and the Quad Cities.
 permalink: /about/
 ---
-Hi, I’m Matthew Bennett.
+Hi, I’m Matt Bennett. I work in digital marketing at Ascentra Credit Union in the Quad Cities.
 
-I work in marketing and digital strategy, where I focus on storytelling, content, and helping ideas connect with the right audience. Much of my work centers on financial education—finding clear, human ways to explain topics that often feel complicated or intimidating.
+I’m particularly interested in what happens after someone clicks an ad. Say you’re looking for a car loan. You land on a page that tells you how competitive the rates are, but the question you came with is still rattling around in your head. *What would the monthly payment be, and can I afford it?*
 
-Over the years, I’ve worked across social media, video, paid media, and content strategy. I’m especially interested in how people learn, what earns attention in a crowded digital space, and how consistent, thoughtful communication can build trust over time.
+That gap between what we want to say and what someone actually wants to know is my favourite part of the job.
 
-This blog is a personal space. It’s where I write about marketing, media, personal finance, creativity, and things I’m learning along the way. Some posts will be practical. Some will be reflective. All of them are a way for me to think out loud and share what I find useful.
+I’ve come at it from a few different angles. In Collingwood, Ontario, I helped a local church reach its community and worked on making Community Connection’s websites easier to use. Later, at WordJack Media, I managed digital marketing for more than 40 small and medium-sized businesses.
 
-If something here helps you see a problem differently, sparks an idea, or makes a complex topic feel a little simpler, then this space is doing what it’s meant to do.
+These days, I spend a lot of time thinking about how we talk about money. A chart can show me where people leave a page. It takes a little more curiosity to figure out what they were hoping to find there.
 
-Thanks for stopping by.
+This blog is where I follow that curiosity. I write about marketing, personal finance, and the creative work of finding just the right way to explain something. I also leave a little room for whatever else catches my attention.
 
-— Matthew
+If you’ve ever read an explanation so good you immediately wanted to send it to someone, [send it my way](mailto:{{ site.email }}). I’d love to see it.
+
+You can also [find me on LinkedIn](https://www.linkedin.com/in/mgbennett).
