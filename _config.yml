@@ -44,4 +44,3 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true

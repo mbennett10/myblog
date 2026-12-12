@@ -1,0 +1,9 @@
+<div class="wrap colophon">
+  <small>© {{ site.time | date: '%Y' }} {{ site.title }}</small>
+  <nav aria-label="Connect">
+    {% for link in site.author.links %}
+      <a href="{{ link.url }}">{{ link.label }}</a>
+    {% endfor %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+</div>

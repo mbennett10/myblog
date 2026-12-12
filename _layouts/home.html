@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<main class="wrap" id="main">
+  <section class="intro{% if page.photo %} with-photo{% endif %}">
+    <div>
+      <h1>Hi, I’m <em>Matt.</em></h1>
+      {{ content }}
+      <a class="more" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">→</span></a>
+    </div>
+    {% if page.photo %}
+      <img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" fetchpriority="high">
+    {% endif %}
+  </section>
+  <section id="writing">
+    <h2 class="label">Latest writing</h2>
+    {% for post in site.posts %}
+      <article class="entry">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+        <div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </article>
+    {% endfor %}
+  </section>
+</main>

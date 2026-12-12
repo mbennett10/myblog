@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main id="main" class="reader wrap">
+  <article>
+    {% if page.date %}
+      <time class="label" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    {% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </article>
+  <a class="more" href="{{ '/#writing' | relative_url }}">← Back to writing</a>
+</main>

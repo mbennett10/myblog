@@ -1,0 +1,11 @@
+<header class="mast wrap">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <span aria-hidden="true">MB</span>{{ site.title }}
+  </a>
+  <nav id="site-nav" aria-label="Main">
+    {% for item in site.data.navigation.main %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    {% endfor %}
+    <a class="contact" href="mailto:{{ site.email }}">Get in touch <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>

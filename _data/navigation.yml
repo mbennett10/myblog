@@ -1,3 +1,5 @@
 main:
+  - title: Writing
+    url: /#writing
   - title: About
     url: /about/
