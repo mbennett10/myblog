@@ -24,11 +24,41 @@ a { color: var(--ink); text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .skip-links ul { margin: 0; list-style: none; }
-.skip-links a { position: absolute; top: -10rem; background: white; padding: .75rem; z-index: 1; }
+.skip-links a { position: absolute; top: -10rem; background: white; padding: .75rem; z-index: 5; }
 .skip-links a:focus { top: 1rem; }
 .mast, .brand, nav, .colophon { display: flex; align-items: center; }
 .mast, .colophon { justify-content: space-between; }
-.mast { padding-block: 1.7rem; border-bottom: 1px solid var(--rule); }
+html { scroll-padding-top: 5rem; }
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-block: .85rem;
+  background: var(--paper);
+}
+.mast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid var(--rule);
+}
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.to-top[hidden] { visibility: hidden; }
+.to-top:hover { background: var(--accent); }
+@media (min-width: 861px) {
+  .to-top { position: fixed; right: 2rem; bottom: 2rem; }
+}
 .brand, nav a, .entry a { text-decoration: none; }
 .brand { gap: .75rem; font: bold 1.55rem var(--serif); letter-spacing: -.045em; }
 .brand span {
@@ -91,7 +121,7 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .reader blockquote { border-left: 3px solid var(--accent); padding-left: 1em; margin-inline: 0; }
 @media (max-width: 760px) {
   .wrap { width: 89%; }
-  .mast { padding-block: 1.2rem; }
+
   .brand { font-size: 1.25rem; gap: .5rem; }
   .brand span { width: 2.1rem; line-height: 2.1rem; font-size: .88rem; }
   .with-photo { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -116,11 +146,18 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .language:hover { text-decoration-thickness: 2px; }
 .mast nav { margin-left: auto; }
 :lang(fr).intro h1 { font-size: clamp(3rem, 6.3vw, 5.4rem); }
-@media (max-width: 740px) {
-  .mast { flex-wrap: wrap; gap: 1rem; }
-  .mast nav { order: 1; width: 100%; }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 4rem; }
+  .mast { flex-wrap: wrap; gap: .5rem; padding-block: .5rem; top: -2.7rem; }
+  .mast:has(> a:focus-visible) { top: 0; }
+  .brand { font-size: 1.25rem; gap: .5rem; }
+  .brand span { width: 2.2rem; line-height: 2.2rem; font-size: .88rem; }
+  .mast nav { order: 1; width: 100%; min-height: 2.75rem; gap: clamp(.5rem, 3vw, 1.25rem); flex-wrap: wrap; }
+  .mast .contact { padding: .35rem .7rem; }
   .language { margin-left: auto; }
   .contact { margin-left: auto; }
+}
+@media (max-width: 740px) {
   :lang(fr).intro h1 { font-size: 11.5vw; }
 }
 
@@ -222,3 +259,9 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .reader .reading-guide a { display: block; padding: .28rem 0; color: var(--ink); text-decoration-color: #a4b2a8; }
 .reader .reading-guide a:hover, .reading-guide summary:hover { color: var(--accent); text-decoration-color: currentColor; }
 .reader article :is(h2, h3)[id] { scroll-margin-top: 1.5rem; }
+
+@media (max-width: 370px) {
+  .mast nav { font-size: .84rem; gap: .45rem; }
+  .mast .contact { padding-inline: .5rem; }
+  .mast .contact span { display: none; }
+}

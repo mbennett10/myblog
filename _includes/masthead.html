@@ -6,6 +6,14 @@
     <a href="{{ ui.home | relative_url }}#writing">{{ ui.writing }}</a>
     <a href="{{ ui.about | relative_url }}">{{ ui.about_label }}</a>
     <a class="contact" href="mailto:{{ site.email }}">{{ ui.contact }} <span aria-hidden="true">↗</span></a>
+    {% if page.collection == 'posts' %}
+      <a class="to-top" href="#top" aria-label="{{ ui.top }}" title="{{ ui.top }}" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V4M5 11l7-7 7 7"/>
+        </svg>
+      </a>
+      <script defer src="{{ '/assets/js/to-top.js' | relative_url }}"></script>
+    {% endif %}
   </nav>
   {% assign other_ui = site.data.navigation[ui.other] %}
   <a class="language" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>

@@ -37,6 +37,7 @@ en-CA:
   greeting: Hi, I’m
   more: More about me
   latest: Latest writing
+  top: Back to top
   back: Back to writing
   switch: Français
   other: fr-CA
@@ -79,6 +80,7 @@ fr-CA:
   greeting: Salut, c’est
   more: En savoir plus sur moi
   latest: Derniers articles
+  top: Haut de page
   back: Retour aux articles
   switch: English
   other: en-CA
