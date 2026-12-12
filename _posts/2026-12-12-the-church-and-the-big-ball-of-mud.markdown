@@ -1,5 +1,6 @@
 ---
 social_card: mud
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n4irlqvhuk2l
 alternate: /fr/implantation-eglise/la-grosse-boule-de-boue/
 layout: single
 date: 2026-12-12 13:46:26 -0600

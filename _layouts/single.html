@@ -11,6 +11,11 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {{ content }}
   </article>
-  {% if page.collection == 'posts' %}{% include share.html %}{% endif %}
+  {% if page.collection == 'posts' %}
+    {% include share.html %}
+    {% if page.bluesky_post and page.bluesky_post != empty %}
+      {% include discussion.html %}
+    {% endif %}
+  {% endif %}
   <a class="more" href="{{ ui.home | relative_url }}#writing">← {{ ui.back }}</a>
 </main>

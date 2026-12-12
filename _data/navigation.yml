@@ -1,4 +1,15 @@
 en-CA:
+  discussion: Join the conversation
+  invitation: What do you think? I’d love to hear from you.
+  load: Show replies
+  loading: Loading replies…
+  respond: Reply on Bluesky
+  private: Email me privately
+  privacy: Showing replies connects to Bluesky. You’ll need a Bluesky account to reply.
+  unavailable: Replies couldn’t load. You can still read the conversation on Bluesky.
+  none: No public replies to show yet.
+  reply: Reply
+  likes: likes
   share: Share this post
   native_share: Share…
   copy: Copy link
@@ -26,6 +37,17 @@ en-CA:
   switch: Français
   other: fr-CA
 fr-CA:
+  discussion: Participez à la discussion
+  invitation: Qu’en pensez-vous? J’aimerais vous lire.
+  load: Voir les réponses
+  loading: Chargement des réponses…
+  respond: Répondre sur Bluesky
+  private: M’écrire en privé
+  privacy: Afficher les réponses établit une connexion à Bluesky. Il faut un compte Bluesky pour répondre.
+  unavailable: Impossible de charger les réponses. Vous pouvez lire la discussion sur Bluesky.
+  none: Aucune réponse publique à afficher pour le moment.
+  reply: Répondre
+  likes: mentions J’aime
   share: Partager cet article
   native_share: Partager…
   copy: Copier le lien

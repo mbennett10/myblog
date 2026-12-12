@@ -1,0 +1,16 @@
+<section id="discussion" aria-labelledby="discussion-title"
+  data-hidden="{{ page.hide_replies | join: ',' | escape }}"
+  data-empty="{{ ui.none }}" data-error="{{ ui.unavailable }}"
+  data-reply="{{ ui.reply }}" data-likes="{{ ui.likes }}">
+  <h2 class="label" id="discussion-title">{{ ui.discussion }}</h2>
+  <p>{{ ui.invitation }}</p>
+  <div class="share-actions">
+    <button type="button" hidden data-loading="{{ ui.loading }}" aria-controls="thread">{{ ui.load }}</button>
+    <a data-post href="{{ page.bluesky_post | escape }}" target="_blank" rel="noopener noreferrer">{{ ui.respond }} ↗</a>
+    <a href="mailto:{{ site.email }}?subject={{ page.title | url_encode | replace: '+', '%20' }}">{{ ui.private }}</a>
+  </div>
+  <p class="discussion-note">{{ ui.privacy }}</p>
+  <div role="status"></div>
+  <ol id="thread"></ol>
+</section>
+<script defer src="{{ '/assets/js/discussion.js' | relative_url }}"></script>
