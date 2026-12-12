@@ -1,5 +1,35 @@
-main:
-  - title: Writing
-    url: /#writing
-  - title: About
-    url: /about/
+en-CA:
+  home: /
+  about: /about/
+  writing: Writing
+  about_label: About
+  contact: Get in touch
+  main: Main navigation
+  skip: Skip to content
+  connect: Connect
+  email: Email
+  feed: /feed.xml
+  greeting: Hi, I’m
+  more: More about me
+  latest: Latest writing
+  back: Back to writing
+  switch: Français
+  other: fr-CA
+fr-CA:
+  home: /fr/
+  about: /fr/a-propos/
+  writing: Articles
+  about_label: À propos
+  contact: M’écrire
+  main: Navigation principale
+  skip: Aller au contenu
+  connect: Me joindre
+  email: Courriel
+  feed: /fr/feed.xml
+  greeting: Salut, c’est
+  more: En savoir plus sur moi
+  latest: Derniers articles
+  back: Retour aux articles
+  switch: English
+  other: en-CA
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]

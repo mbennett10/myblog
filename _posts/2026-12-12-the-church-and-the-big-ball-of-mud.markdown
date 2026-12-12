@@ -1,4 +1,5 @@
 ---
+alternate: /fr/implantation-eglise/la-grosse-boule-de-boue/
 layout: single
 date: 2026-12-12 13:46:26 -0600
 title: "Is It Time to Start Over? The Church and the Big Ball of Mud"

@@ -1,4 +1,5 @@
 ---
+alternate: /fr/a-propos/
 layout: single
 title: About me
 description: Matt Bennett writes about marketing, personal finance, church, and church planting, drawing on twenty years as a pastor and his ongoing ministry.

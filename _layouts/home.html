@@ -1,22 +1,26 @@
 ---
 layout: default
 ---
+{% assign locale = page.locale | default: 'en-CA' %}
+{% assign ui = site.data.navigation[locale] %}
 <main class="wrap" id="main">
   <section class="intro{% if page.photo %} with-photo{% endif %}">
     <div>
-      <h1>Hi, I’m <em>Matt.</em></h1>
+      <h1>{{ ui.greeting }} <em>Matt.</em></h1>
       {{ content }}
-      <a class="more" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">→</span></a>
+      <a class="more" href="{{ ui.about | relative_url }}">{{ ui.more }} <span aria-hidden="true">→</span></a>
     </div>
     {% if page.photo %}
       <img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" fetchpriority="high">
     {% endif %}
   </section>
   <section id="writing">
-    <h2 class="label">Latest writing</h2>
+    <h2 class="label">{{ ui.latest }}</h2>
     {% for post in site.posts %}
+      {% assign post_locale = post.locale | default: 'en-CA' %}
+      {% unless post_locale == locale %}{% continue %}{% endunless %}
       <article class="entry">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+        {% include date.html date=post.date %}
         <div>
           <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
           <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>

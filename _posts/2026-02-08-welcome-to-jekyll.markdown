@@ -1,4 +1,5 @@
 ---
+alternate: /fr/bienvenue/
 layout: single
 title: Hello, and Welcome
 description: A little about me, why I started this blog, and what I’ll be writing about here.

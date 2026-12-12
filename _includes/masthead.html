@@ -1,11 +1,12 @@
 <header class="mast wrap">
-  <a class="brand" href="{{ '/' | relative_url }}">
+  <a class="brand" href="{{ ui.home | relative_url }}">
     <span aria-hidden="true">MB</span>{{ site.title }}
   </a>
-  <nav id="site-nav" aria-label="Main">
-    {% for item in site.data.navigation.main %}
-      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-    {% endfor %}
-    <a class="contact" href="mailto:{{ site.email }}">Get in touch <span aria-hidden="true">↗</span></a>
+  <nav id="site-nav" aria-label="{{ ui.main }}">
+    <a href="{{ ui.home | relative_url }}#writing">{{ ui.writing }}</a>
+    <a href="{{ ui.about | relative_url }}">{{ ui.about_label }}</a>
+    <a class="contact" href="mailto:{{ site.email }}">{{ ui.contact }} <span aria-hidden="true">↗</span></a>
   </nav>
+  {% assign other_ui = site.data.navigation[ui.other] %}
+  <a class="language" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>
 </header>

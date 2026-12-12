@@ -1,4 +1,5 @@
 ---
+alternate: /fr/
 layout: home
 photo: /assets/images/matt-bennett.jpg
 photo_alt: Matt Bennett smiling in a sunlit forest

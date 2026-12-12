@@ -1,13 +1,15 @@
 ---
 layout: default
 ---
+{% assign locale = page.locale | default: 'en-CA' %}
+{% assign ui = site.data.navigation[locale] %}
 <main id="main" class="reader wrap">
   <article>
     {% if page.date %}
-      <time class="label" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      <div class="label">{% include date.html date=page.date %}</div>
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {{ content }}
   </article>
-  <a class="more" href="{{ '/#writing' | relative_url }}">← Back to writing</a>
+  <a class="more" href="{{ ui.home | relative_url }}#writing">← {{ ui.back }}</a>
 </main>

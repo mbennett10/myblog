@@ -111,3 +111,15 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
   .intro h1 { font-size: 15.5vw; }
   #writing { padding-bottom: 2rem; }
 }
+
+.language { color: var(--accent); font-weight: 500; font-size: .95rem; margin-left: 2rem; }
+.language:hover { text-decoration-thickness: 2px; }
+.mast nav { margin-left: auto; }
+:lang(fr).intro h1 { font-size: clamp(3rem, 6.3vw, 5.4rem); }
+@media (max-width: 740px) {
+  .mast { flex-wrap: wrap; gap: 1rem; }
+  .mast nav { order: 1; width: 100%; }
+  .language { margin-left: auto; }
+  .contact { margin-left: auto; }
+  :lang(fr).intro h1 { font-size: 11.5vw; }
+}
