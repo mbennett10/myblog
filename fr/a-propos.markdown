@@ -1,4 +1,5 @@
 ---
+social_card: about
 layout: single
 locale: fr-CA
 alternate: /about/

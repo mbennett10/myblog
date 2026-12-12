@@ -1,4 +1,5 @@
 ---
+social_card: welcome
 alternate: /fr/bienvenue/
 layout: single
 title: Hello, and Welcome

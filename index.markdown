@@ -1,4 +1,5 @@
 ---
+social_card: home
 alternate: /fr/
 layout: home
 photo: /assets/images/matt-bennett.jpg

@@ -1,4 +1,5 @@
 ---
+social_card: mud
 layout: single
 locale: fr-CA
 date: 2026-12-12 13:46:26 -0600

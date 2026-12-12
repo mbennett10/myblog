@@ -1,4 +1,5 @@
 ---
+social_card: home
 layout: home
 locale: fr-CA
 alternate: /

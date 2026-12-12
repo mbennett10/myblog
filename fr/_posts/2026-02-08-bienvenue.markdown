@@ -1,4 +1,5 @@
 ---
+social_card: welcome
 layout: single
 locale: fr-CA
 title: Bonjour et bienvenue!

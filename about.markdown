@@ -1,4 +1,5 @@
 ---
+social_card: about
 alternate: /fr/a-propos/
 layout: single
 title: About me
