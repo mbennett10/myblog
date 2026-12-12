@@ -1,0 +1,58 @@
+{% assign person_id = '/#person' | absolute_url %}
+{% assign website_id = '/#website' | absolute_url %}
+{% assign profile_url = ui.about | absolute_url %}
+{% assign profile_links = site.author.links | map: 'url' | where_exp: 'url', 'url contains "https://"' %}
+{% capture graph %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "alternateName": {{ site.author.name | jsonify }},
+      "url": {{ profile_url | jsonify }},
+      "sameAs": {{ profile_links | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": ["en-CA", "fr-CA"],
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@id": {{ canonical | append: '#content' | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "inLanguage": {{ locale | jsonify }},
+      "description": {{ description | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      {% if page.collection == 'posts' %}
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "image": {{ social_image | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
+      "author": { "@id": {{ person_id | jsonify }} },
+      "mainEntityOfPage": {{ canonical | jsonify }}
+      {% elsif page.url == ui.about %}
+      "@type": "ProfilePage",
+      "mainEntity": { "@id": {{ person_id | jsonify }} }
+      {% else %}
+      "@type": "WebPage",
+      "about": { "@id": {{ person_id | jsonify }} }
+      {% endif %}
+    }{% if page.collection == 'posts' %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ ui.home | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }} }
+      ]
+    }{% endif %}
+  ]
+}
+{% endcapture %}
+<script type="application/ld+json">{{ graph | replace: '<', '\u003c' }}</script>

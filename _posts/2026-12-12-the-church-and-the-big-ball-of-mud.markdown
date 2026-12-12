@@ -4,6 +4,7 @@ bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n4irlqvhuk2l
 alternate: /fr/implantation-eglise/la-grosse-boule-de-boue/
 layout: single
 date: 2026-12-12 13:46:26 -0600
+seo_title: "Rethinking Church Planting and Church Structure | Matt Bennett"
 title: "Is It Time to Start Over? The Church and the Big Ball of Mud"
 description: "What twenty years of pastoral ministry taught me about the church—and why I'm beginning to question some of our most basic assumptions."
 takeaway: What would we keep if we were starting a church today? I look at how good ideas can become obligations and why we’re starting Church Next Door around neighbours and shared meals.

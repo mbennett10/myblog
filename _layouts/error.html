@@ -1,0 +1,48 @@
+---
+---
+{% comment %}GitHub Pages serves /404.html at the original missing URL, including /fr/ paths.{% endcomment %}
+<!doctype html>
+<html lang="{{ page.locale | default: 'en-CA' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page.title | escape }} - {{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>
+    const frenchRoot = {{ '/fr/' | relative_url | jsonify }};
+    if (location.pathname === frenchRoot.slice(0, -1) || location.pathname.startsWith(frenchRoot)) {
+      document.documentElement.lang = 'fr-CA';
+      document.title = {{ site.data.navigation['fr-CA'].missing | append: ' - ' | append: site.title | jsonify }};
+    }
+  </script>
+  <style>
+    html[lang="en-CA"] .error-fr, html[lang="fr-CA"] .error-en { display: none; }
+  </style>
+</head>
+<body>
+  <header class="mast wrap">
+    {% for entry in site.data.navigation %}
+      {% assign ui = entry[1] %}
+      {% assign alternate = site.data.navigation[ui.other] %}
+      {% assign class = entry[0] | slice: 0, 2 | prepend: 'error-' %}
+      <a class="brand {{ class }}" href="{{ ui.home | relative_url }}"><span aria-hidden="true">MB</span>{{ site.title }}</a>
+      <a class="language {{ class }}" lang="{{ ui.other }}" href="{{ alternate.home | append: '404.html' | relative_url }}">{{ ui.switch }}</a>
+    {% endfor %}
+  </header>
+  <main class="reader wrap">
+    <h1>
+      {% for entry in site.data.navigation %}
+        <span class="error-{{ entry[0] | slice: 0, 2 }}">{{ entry[1].missing }}</span>
+      {% endfor %}
+    </h1>
+    {% for entry in site.data.navigation %}
+      {% assign ui = entry[1] %}
+      <div class="error-{{ entry[0] | slice: 0, 2 }}">
+        <p>{{ ui.missing_details }}</p>
+        <a class="more" href="{{ ui.home | relative_url }}#writing">← {{ ui.back }}</a>
+      </div>
+    {% endfor %}
+  </main>
+</body>
+</html>

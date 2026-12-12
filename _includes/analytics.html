@@ -8,4 +8,13 @@
     <button type="button" data-choice="no">{{ ui.decline }}</button>
   </div>
 </section>
+{% comment %}Resolve the prompt before parsing main so the first paint already has the right height.{% endcomment %}
+<script>
+  (() => {
+    if (location.origin !== {{ site.url | jsonify }}) return;
+    let choice;
+    try { choice = localStorage.getItem('mb-analytics-v1'); } catch { /* Ask if storage is blocked. */ }
+    if (choice !== 'yes' && choice !== 'no') document.getElementById('analytics-choice').hidden = false;
+  })();
+</script>
 <script defer src="{{ '/assets/js/analytics.js' | relative_url }}" data-id="{{ ga_id | escape }}" data-origin="{{ site.url | escape }}"></script>

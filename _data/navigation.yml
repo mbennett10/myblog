@@ -1,4 +1,6 @@
 en-CA:
+  missing: 404 — Page not found
+  missing_details: This link may be outdated, or the page may have moved.
   guide: Reading guide
   minute: 1-minute read
   minutes: "%n-minute read"
@@ -42,6 +44,8 @@ en-CA:
   switch: Français
   other: fr-CA
 fr-CA:
+  missing: 404 — Page introuvable
+  missing_details: Le lien est peut-être périmé ou la page a été déplacée.
   guide: Guide de lecture
   minute: 1 minute de lecture
   minutes: "%n minutes de lecture"
