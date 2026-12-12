@@ -1,4 +1,9 @@
 en-CA:
+  share: Share this post
+  native_share: Share…
+  copy: Copy link
+  copied: Link copied!
+  manual_copy: Select and copy this link
   cookies: Cookie settings
   question: May I use Google Analytics?
   details: Analytics cookies help me understand which articles people read. If you accept, Google receives page visits and browser information. You can change your choice in the footer.
@@ -21,6 +26,11 @@ en-CA:
   switch: Français
   other: fr-CA
 fr-CA:
+  share: Partager cet article
+  native_share: Partager…
+  copy: Copier le lien
+  copied: Lien copié!
+  manual_copy: Sélectionnez et copiez ce lien
   cookies: Gestion des témoins
   question: Puis-je utiliser Google Analytics?
   details: Les témoins d’analyse m’aident à savoir quels articles sont lus. Si vous acceptez, Google reçoit des renseignements sur les pages consultées et votre navigateur. Vous pouvez changer d’avis au bas de la page.

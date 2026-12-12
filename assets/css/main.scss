@@ -147,3 +147,43 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .choices button { border: 1px solid var(--ink); border-radius: 2rem; padding: .6rem 1.1rem; }
 .choices button:hover { color: var(--paper); background: var(--ink); }
 #analytics-settings { text-decoration: underline; text-underline-offset: .25em; }
+
+.post-share {
+  border-block: 1px solid var(--rule);
+  margin-bottom: 2rem;
+  padding-block: 1.5rem;
+}
+.share-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.share-actions a, .share-actions button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .5rem .78rem;
+  border-radius: 2rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .925rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share-actions button[data-copy]:not([hidden]) { border-color: var(--ink); }
+.share-actions a:hover, .share-actions button:not([hidden]):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.post-share [role="status"]:not(:empty), .post-share label:not([hidden]) {
+  display: block;
+  margin-top: .75rem;
+  color: var(--ink);
+}
+.post-share input { width: 100%; padding: .5rem; font: inherit; }
+@media (max-width: 740px) {
+  .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .share-actions button[data-native][hidden] + button[data-copy] { grid-column: 1 / -1; }
+  .share-actions a, .share-actions button:not([hidden]) { padding-inline: .25rem; }
+}
