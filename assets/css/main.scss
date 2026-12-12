@@ -81,7 +81,10 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .intro em { font-weight: normal; color: var(--accent); }
 .intro p { text-wrap: balance; max-width: 35rem; font-size: clamp(1.2rem, 1.8vw, 1.42rem); line-height: 1.55; letter-spacing: -.014em; margin: 1.35rem 0 1.6rem; }
 .with-photo { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 7%; }
+.with-photo picture { min-width: 0; }
 .with-photo img {
+  display: block;
+  height: auto;
   width: 100%;
   aspect-ratio: 6 / 5;
   object-fit: cover;

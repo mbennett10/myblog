@@ -11,7 +11,8 @@ layout: default
       <a class="more" href="{{ ui.about | relative_url }}">{{ ui.more }} <span aria-hidden="true">→</span></a>
     </div>
     {% if page.photo %}
-      <img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" fetchpriority="high">
+      {% comment %}On desktop the 6:5 crop needs 1.25 times the column width for a 3:2 photo.{% endcomment %}
+      {% include photo.html src=page.photo alt=page.photo_alt priority=true sizes="(max-width: 760px) 89vw, (max-width: 1256px) 40.81vw, 513px" %}
     {% endif %}
   </section>
   <section id="writing">
