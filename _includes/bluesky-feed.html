@@ -1,0 +1,19 @@
+{% assign sky = ui.bluesky %}
+{% assign profile = site.author.links | where: 'label', 'Bluesky' | first %}
+{% assign discussions = site.posts | map: 'bluesky_post' | compact | uniq %}
+<section id="bluesky" aria-labelledby="sky-heading"
+  data-exclude="{{ discussions | jsonify | escape }}"
+  data-empty="{{ sky.empty }}" data-error="{{ sky.error }}"
+  data-view="{{ sky.view }}" data-counts="{{ sky.counts }}">
+  <header>
+    <h2 class="label" id="sky-heading">{{ sky.title }}</h2>
+    <a class="more" href="{{ profile.url | escape }}" rel="noreferrer">{{ sky.follow }} ↗</a>
+  </header>
+  <div class="sky-controls" hidden>
+    <button type="button" aria-controls="sky-posts" aria-describedby="sky-privacy">{{ sky.load }}</button>
+    <small id="sky-privacy">{{ sky.privacy }}</small>
+  </div>
+  <div role="status" data-loading="{{ sky.loading }}"></div>
+  <div id="sky-posts"></div>
+</section>
+<script defer src="{{ '/assets/js/bluesky.js' | relative_url }}"></script>

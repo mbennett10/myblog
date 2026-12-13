@@ -1,4 +1,5 @@
 ---
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n4lipub3sc2u
 layout: "single"
 date: 2026-12-13 16:27:00 -0600
 locale: "fr-CA"

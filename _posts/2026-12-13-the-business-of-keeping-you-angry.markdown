@@ -1,4 +1,5 @@
 ---
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n4lioypnqk2u
 layout: "single"
 date: 2026-12-13 16:27:00 -0600
 title: "The Business of Keeping You Angry"

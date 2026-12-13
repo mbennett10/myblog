@@ -1,0 +1,23 @@
+#bluesky { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; }
+#bluesky header, .sky-controls:not([hidden]), .sky-author, .sky-links {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.2rem;
+}
+#bluesky header, .sky-links { justify-content: space-between; }
+#bluesky header { margin-bottom: 1.5rem; }
+#bluesky button {
+  cursor: pointer; font: inherit; color: var(--paper); background: var(--ink);
+  border: 0; border-radius: 2rem; padding: .65rem 1.25rem;
+}
+#bluesky button:hover { background: var(--accent); }
+#bluesky small, #bluesky time, .sky-links { font-size: .9rem; color: var(--muted); }
+#sky-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+#sky-posts article {
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.35rem;
+  border-radius: 1rem; border: 1px solid var(--rule); overflow-wrap: anywhere;
+}
+.sky-author { gap: .65rem; line-height: 1.35; }
+.sky-author img { border-radius: 50%; }
+.sky-author small { display: block; }
+#sky-posts p { margin: 0; font: 1.2rem/1.45 var(--serif); white-space: pre-wrap; }
+.sky-photo { width: 100%; height: auto; border-radius: .5rem; }
+.sky-links { margin-top: auto; }

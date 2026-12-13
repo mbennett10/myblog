@@ -45,6 +45,16 @@ en-CA:
   greeting: Hi, I’m
   more: More about me
   latest: Latest writing
+  bluesky:
+    title: Latest from Bluesky
+    follow: Follow me on Bluesky
+    load: Show posts
+    loading: Loading posts…
+    privacy: Loading posts connects your browser to Bluesky.
+    empty: No other English posts to show yet.
+    error: Couldn’t load posts. You can still visit my Bluesky profile.
+    view: View on Bluesky
+    counts: "Likes, reposts, replies"
   featured_series: Featured series
   explore_series: Explore the series
   top: Back to top
@@ -98,6 +108,16 @@ fr-CA:
   greeting: Salut, c’est
   more: En savoir plus sur moi
   latest: Derniers articles
+  bluesky:
+    title: Sur Bluesky
+    follow: Suivez-moi sur Bluesky
+    load: Voir les publications
+    loading: Chargement des publications…
+    privacy: L’affichage des publications relie votre navigateur à Bluesky.
+    empty: Aucune autre publication en français pour le moment.
+    error: Impossible de charger les publications. Vous pouvez toujours consulter mon profil Bluesky.
+    view: Voir sur Bluesky
+    counts: "Mentions J’aime, republications, réponses"
   featured_series: Série en vedette
   explore_series: Découvrir la série
   top: Haut de page
