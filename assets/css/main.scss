@@ -268,3 +268,33 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
   .mast .contact { padding-inline: .5rem; }
   .mast .contact span { display: none; }
 }
+
+/* Commonplace */
+.notebook { padding-block: clamp(3rem, 6vw, 5rem); }
+.notebook-intro { max-width: 42rem; margin-bottom: 3rem; }
+.notebook-intro h1 { font-size: clamp(2.45rem, 8vw, 5rem); overflow-wrap: anywhere; }
+.notebook-intro p { font: 1.3rem/1.6 var(--serif); }
+.notebook .entry h2 { font-size: clamp(1.8rem, 3.2vw, 2.55rem); }
+.work-author { font: 500 1rem/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--muted); }
+.selection h1 { margin-bottom: .6rem; }
+.selection .work-author { margin: 0; font-size: 1.1rem; }
+.selection figure { margin: 2rem 0 2.5rem; padding: clamp(1rem, 3vw, 1.8rem); background: #f1f2e7; border-radius: 1rem; }
+.selection figure blockquote { margin: 0 0 1.25rem; padding: 0; border: 0; color: var(--ink); line-height: 1.5; }
+.selection figcaption { font: .94rem/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.selection figcaption a { display: block; margin-top: .45rem; }
+.mast [aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+.contact .contact-text { margin-left: 0; }
+.contact svg { display: none; }
+@media (max-width: 760px) {
+  .notebook .work-author { grid-column: 1 / -1; }
+}
+@media (max-width: 500px) {
+  .mast .contact { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; }
+  .mast .contact span { display: none; }
+  .mast .contact svg { display: block; }
+}
+@media (max-width: 370px) {
+  .mast nav { gap: .38rem; font-size: .8rem; }
+  .mast .contact { width: 2rem; height: 2rem; }
+  .mast .to-top { width: 2.25rem; height: 2.25rem; }
+}

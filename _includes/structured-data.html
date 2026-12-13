@@ -37,6 +37,19 @@
       {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
       "author": { "@id": {{ person_id | jsonify }} },
       "mainEntityOfPage": {{ canonical | jsonify }}
+      {% elsif page.layout == 'commonplace' %}
+      "@type": "CollectionPage",
+      "author": { "@id": {{ person_id | jsonify }} }
+      {% elsif page.layout == 'selection' %}
+      {% assign work = site.data.commonplace[page.work] %}
+      "@type": "WebPage",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "about": {
+        "@type": "CreativeWork",
+        "name": {{ work.title | jsonify }},
+        "author": { "@type": "Person", "name": {{ work.author | jsonify }} },
+        "inLanguage": "en"
+      }
       {% elsif page.url == ui.about %}
       "@type": "ProfilePage",
       "mainEntity": { "@id": {{ person_id | jsonify }} }

@@ -29,6 +29,12 @@ en-CA:
   home: /
   about: /about/
   writing: Writing
+  commonplace: Commonplace
+  notebook: /commonplace/
+  back_notebook: Back to Commonplace
+  kept: Why I kept this
+  book_link: Find the book
+  poem_link: Read the full poem
   about_label: About
   contact: Get in touch
   main: Main navigation
@@ -74,6 +80,12 @@ fr-CA:
   home: /fr/
   about: /fr/a-propos/
   writing: Articles
+  commonplace: Carnet
+  notebook: /fr/carnet/
+  back_notebook: Retour au carnet
+  kept: Pourquoi je garde ce texte
+  book_link: Trouver le livre en anglais
+  poem_link: Lire le poème en anglais
   about_label: À propos
   contact: M’écrire
   main: Navigation principale

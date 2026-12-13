@@ -1,0 +1,23 @@
+donne:
+  author: John Donne
+  title: Nativity
+  source: La Corona, III
+  url: https://poemindex.org/john-donne/nativity/
+  excerpt: |
+    See’st thou, my soul, with thy faith’s eye, how He
+    Which fills all place, yet none holds Him, doth lie?
+rees:
+  author: Wilbur E. Rees
+  title: Three Dollars’ Worth of God
+  source: $3.00 Worth of God (Judson Press, 1971)
+  url: https://openlibrary.org/works/OL6702265W/3.00_worth_of_God
+  book: true
+  excerpt: I would like to buy three dollars worth of God, please.
+berry:
+  author: Wendell Berry
+  title: Questionnaire
+  source: "Leavings: Poems (Counterpoint, 2010)"
+  url: https://reflections.yale.edu/article/money-and-morals-after-crash/poem-questionnaire
+  excerpt: |
+    Please
+    name your preferred poisons.

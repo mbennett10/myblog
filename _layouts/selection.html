@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign ui = site.data.navigation[page.locale] %}
+{% assign work = site.data.commonplace[page.work] %}
+<main class="reader wrap selection" id="main">
+  <article>
+    <a class="label" href="{{ ui.notebook | relative_url }}">{{ ui.commonplace }}</a>
+    <h1 lang="en">{{ work.title | escape }}</h1>
+    <p class="work-author">{{ work.author | escape }}</p>
+    <figure>
+      <blockquote lang="en" cite="{{ work.url | escape }}">{{ work.excerpt | strip | escape | newline_to_br }}</blockquote>
+      <figcaption>
+        <cite lang="en">{{ work.source | escape }}</cite>
+        <a href="{{ work.url | escape }}" hreflang="en">{% if work.book %}{{ ui.book_link }}{% else %}{{ ui.poem_link }}{% endif %} ↗</a>
+      </figcaption>
+    </figure>
+    <h2 class="label">{{ ui.kept }}</h2>
+    {{ content }}
+  </article>
+  {% include share.html %}
+  <a class="more" href="{{ ui.notebook | relative_url }}">← {{ ui.back_notebook }}</a>
+</main>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign ui = site.data.navigation[page.locale] %}
+{% assign selections = site.pages | where: 'layout', 'selection' | where: 'locale', page.locale | sort: 'position' %}
+<main class="wrap notebook" id="main">
+  <header class="notebook-intro">
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </header>
+  {% for item in selections %}
+    {% assign work = site.data.commonplace[item.work] %}
+    <article class="entry">
+      <div class="work-author">{{ work.author | escape }}</div>
+      <div>
+        <h2><a href="{{ item.url | relative_url }}" lang="en">{{ work.title | escape }}</a></h2>
+        <p>{{ item.description | escape }}</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </article>
+  {% endfor %}
+</main>
