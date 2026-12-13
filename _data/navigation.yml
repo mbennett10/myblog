@@ -45,6 +45,8 @@ en-CA:
   greeting: Hi, I’m
   more: More about me
   latest: Latest writing
+  featured_series: Featured series
+  explore_series: Explore the series
   top: Back to top
   back: Back to writing
   switch: Français
@@ -96,6 +98,8 @@ fr-CA:
   greeting: Salut, c’est
   more: En savoir plus sur moi
   latest: Derniers articles
+  featured_series: Série en vedette
+  explore_series: Découvrir la série
   top: Haut de page
   back: Retour aux articles
   switch: English

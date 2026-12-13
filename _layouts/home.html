@@ -15,6 +15,17 @@ layout: default
       {% include photo.html src=page.photo alt=page.photo_alt priority=true sizes="(max-width: 760px) 89vw, (max-width: 1256px) 40.81vw, 513px" %}
     {% endif %}
   </section>
+  {% assign feature = site.pages | where: 'series_index', true | where: 'featured', true | where: 'locale', locale | first %}
+  {% if feature %}
+    <section class="featured-series" aria-labelledby="series-title">
+      <div>
+        <div class="label">{{ ui.featured_series }}</div>
+        <h2 id="series-title">{{ feature.title | escape }}</h2>
+        <p>{{ feature.description | escape }}</p>
+      </div>
+      <a href="{{ feature.url | relative_url }}" aria-describedby="series-title">{{ ui.explore_series }} <span aria-hidden="true">→</span></a>
+    </section>
+  {% endif %}
   <section id="writing">
     <h2 class="label">{{ ui.latest }}</h2>
     {% for post in site.posts %}
