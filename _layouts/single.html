@@ -11,6 +11,7 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {% if page.collection == 'posts' %}{% include reading-guide.html %}{% endif %}
     {{ content }}
+    {% if page.series_index or page.series_url %}{% include series.html %}{% endif %}
   </article>
   {% if page.collection == 'posts' %}
     {% include share.html %}

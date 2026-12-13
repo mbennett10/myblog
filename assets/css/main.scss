@@ -298,3 +298,11 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
   .mast .contact { width: 2rem; height: 2rem; }
   .mast .to-top { width: 2.25rem; height: 2.25rem; }
 }
+
+.series-part, .series-nav { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 2rem; }
+.series-part h2 { margin: .7rem 0 1rem; }
+.series-part ol { padding-left: 1.6em; }
+.series-part li { padding: .35em 0 .35em .3em; color: var(--muted); }
+.series-part li::marker { color: var(--accent); }
+.series-part small { display: inline-block; font: .85rem system-ui, sans-serif; margin-left: .5em; }
+.series-nav { display: grid; gap: .8rem; font: 600 1rem/1.5 system-ui, sans-serif; }

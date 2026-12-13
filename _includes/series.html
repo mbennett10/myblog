@@ -1,0 +1,36 @@
+{% assign french = false %}
+{% if locale == 'fr-CA' %}{% assign french = true %}{% endif %}
+{% if page.series_index %}
+  {% assign essays = site.posts | where: 'series_url', page.url %}
+  {% assign number = 1 %}
+  {% for part in page.parts %}
+    <section class="series-part">
+      <div class="label">{% if french %}Partie{% else %}Part{% endif %} {{ forloop.index }}</div>
+      <h2>{{ part.heading | escape }}</h2>
+      <ol start="{{ number }}">
+        {% for title in part.essays %}
+          {% assign essay = essays | where: 'series_order', number | first %}
+          <li>
+            {% if essay %}
+              <a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a>
+            {% else %}
+              {{ title | escape }} <small>{% if french %}À venir{% else %}Coming soon{% endif %}</small>
+            {% endif %}
+          </li>
+          {% assign number = number | plus: 1 %}
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+{% else %}
+  {% assign essays = site.posts | where: 'series_url', page.series_url %}
+  {% assign before = page.series_order | minus: 1 %}
+  {% assign after = page.series_order | plus: 1 %}
+  {% assign prev_essay = essays | where: 'series_order', before | first %}
+  {% assign next_essay = essays | where: 'series_order', after | first %}
+  <nav class="series-nav" aria-label="{{ page.series | escape }}">
+    <a href="{{ page.series_url | relative_url }}">{% if french %}Tous les essais{% else %}All essays{% endif %} · {{ page.series | escape }}</a>
+    {% if prev_essay %}<a rel="prev" href="{{ prev_essay.url | relative_url }}">← {{ prev_essay.title | escape }}</a>{% endif %}
+    {% if next_essay %}<a rel="next" href="{{ next_essay.url | relative_url }}">{{ next_essay.title | escape }} →</a>{% endif %}
+  </nav>
+{% endif %}

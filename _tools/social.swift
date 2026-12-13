@@ -10,6 +10,7 @@ let clay = NSColor(srgbRed: 173/255, green: 72/255, blue: 42/255, alpha: 1)
 let peach = NSColor(srgbRed: 1, green: 184/255, blue: 142/255, alpha: 1)
 
 func card(_ name: String, _ label: String, _ lines: [String], _ size: CGFloat, dark: Bool = false) throws {
+    if CommandLine.arguments.count > 1 && !CommandLine.arguments.dropFirst().contains(name) { return }
     let canvas = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1200, pixelsHigh: 630,
         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
@@ -74,3 +75,7 @@ try card("mud-en", "CHURCH NEXT DOOR  /  01", ["Is It Time to Start Over?", "The
 try card("mud-fr", "CHURCH NEXT DOOR  /  01", ["Est-il temps de", "repartir à neuf?", "L’Église et la", "*grosse boule de boue"], 54, dark: true)
 try card("church-en", "CHURCH PLANTING", ["Church", "*Next Door"], 90, dark: true)
 try card("church-fr", "IMPLANTATION D’ÉGLISES", ["Church", "*Next Door"], 90, dark: true)
+try card("manipulation-en", "A SERIES IN NINE ESSAYS", ["Refusing to Be", "*Manipulated"], 82, dark: true)
+try card("manipulation-fr", "UNE SÉRIE EN NEUF ESSAIS", ["Refuser de se", "*laisser manipuler"], 74, dark: true)
+try card("manipulation-01-en", "REFUSING TO BE MANIPULATED  /  01", ["The Business of", "Keeping You", "*Angry"], 75)
+try card("manipulation-01-fr", "REFUSER DE SE LAISSER MANIPULER  /  01", ["Le commerce", "*de l’indignation"], 79)

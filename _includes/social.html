@@ -11,9 +11,9 @@
 {% assign social_image = page.header.og_image | default: page.header.teaser | default: card_path | absolute_url %}
 {% capture image_alt -%}
   {%- if language == 'fr' -%}
-    Matt Bennett souriant dans un boisé. {% case card %}{% when 'home' %}Marketing · Ministère · Vie. Salut, c’est Matt.{% when 'about' %}Marketing et ministère.{% when 'church' %}Church Next Door — Implantation d’Églises.{% when 'welcome', 'mud' %}{{ page_title }}{% else %}Blogue bilingue.{% endcase %}
+    Matt Bennett souriant dans un boisé. {% case card %}{% when 'home' %}Marketing · Ministère · Vie. Salut, c’est Matt.{% when 'about' %}Marketing et ministère.{% when 'church' %}Church Next Door — Implantation d’Églises.{% when 'welcome', 'mud', 'manipulation', 'manipulation-01' %}{{ page_title }}{% else %}Blogue bilingue.{% endcase %}
   {%- else -%}
-    Matt Bennett smiling in the woods. {% case card %}{% when 'home' %}Marketing · Ministry · Life. Hi, I’m Matt.{% when 'about' %}Marketing and ministry.{% when 'church' %}Church Next Door — Church planting.{% when 'welcome', 'mud' %}{{ page_title }}{% else %}Bilingual blog.{% endcase %}
+    Matt Bennett smiling in the woods. {% case card %}{% when 'home' %}Marketing · Ministry · Life. Hi, I’m Matt.{% when 'about' %}Marketing and ministry.{% when 'church' %}Church Next Door — Church planting.{% when 'welcome', 'mud', 'manipulation', 'manipulation-01' %}{{ page_title }}{% else %}Bilingual blog.{% endcase %}
   {%- endif -%}
 {%- endcapture %}
 <meta property="og:image" content="{{ social_image | escape }}">

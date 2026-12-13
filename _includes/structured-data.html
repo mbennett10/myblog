@@ -28,7 +28,12 @@
       "name": {{ page.title | jsonify }},
       "inLanguage": {{ locale | jsonify }},
       "description": {{ description | jsonify }},
+      {% if page.series_url %}
+      "isPartOf": { "@id": {{ page.series_url | absolute_url | append: '#content' | jsonify }}, "@type": "CollectionPage", "name": {{ page.series | jsonify }} },
+      "position": {{ page.series_order | jsonify }},
+      {% else %}
       "isPartOf": { "@id": {{ website_id | jsonify }} },
+      {% endif %}
       {% if page.collection == 'posts' %}
       "@type": "BlogPosting",
       "headline": {{ page.title | jsonify }},
@@ -37,6 +42,10 @@
       {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
       "author": { "@id": {{ person_id | jsonify }} },
       "mainEntityOfPage": {{ canonical | jsonify }}
+      {% elsif page.series_index %}
+      "@type": "CollectionPage",
+      "image": {{ social_image | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} }
       {% elsif page.layout == 'commonplace' %}
       "@type": "CollectionPage",
       "author": { "@id": {{ person_id | jsonify }} }
