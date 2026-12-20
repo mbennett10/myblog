@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 09:00:00 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n54tkzxwa22u
 layout: single
 locale: fr-CA
 title: "Avez-vous essayé de redémarrer l’Église?"

@@ -1,5 +1,6 @@
 ---
 date: 2026-12-19 09:00:00 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n54tjnu2k22u
 alternate: /fr/implantation-eglise/redemarrer-eglise/
 layout: single
 title: "Have You Tried Restarting the Church?"
