@@ -12,6 +12,15 @@
       "name": {{ site.title | jsonify }},
       "alternateName": {{ site.author.name | jsonify }},
       "url": {{ profile_url | jsonify }},
+      "givenName": "Matthew",
+      "familyName": "Bennett",
+      "image": {{ '/assets/images/matt-bennett.jpg' | absolute_url | jsonify }},
+      "description": {% if locale == 'fr-CA' %}"Ancien pasteur et spécialiste du marketing numérique, Matt Bennett écrit sur la foi, la persuasion et l’argent."{% else %}{{ site.author.bio | jsonify }}{% endif %},
+      "jobTitle": "Digital Marketing Specialist",
+      "worksFor": { "@type": "Organization", "name": "Ascentra Credit Union" },
+      "nationality": { "@type": "Country", "name": "Canada" },
+      "knowsLanguage": ["en-CA", "fr-CA"],
+      "knowsAbout": {% if locale == 'fr-CA' %}["Marketing numérique", "Persuasion", "Théologie", "Finances personnelles", "Implantation d’églises"]{% else %}["Digital marketing", "Persuasion", "Theology", "Personal finance", "Church planting"]{% endif %},
       "sameAs": {{ profile_links | jsonify }}
     },
     {
@@ -36,13 +45,52 @@
       {% endif %}
       {% if page.collection == 'posts' %}
       "@type": "BlogPosting",
+      {% comment %}Use the article body before the layout adds navigation, forms and the reading guide.{% endcomment %}
+      {% assign article_words = page.content | strip_html | number_of_words %}
+      {% assign article_minutes = article_words | divided_by: 200.0 | round | at_least: 1 %}
+      "wordCount": {{ article_words }},
+      "timeRequired": "PT{{ article_minutes }}M",
+      "publisher": { "@id": {{ person_id | jsonify }} },
+      "copyrightHolder": { "@id": {{ person_id | jsonify }} },
+      {% if page.categories.size > 0 %}"articleSection": {{ page.categories | jsonify }},{% endif %}
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
+      {% if page.takeaway and page.takeaway != empty %}"abstract": {{ page.takeaway | jsonify }},{% endif %}
+      {% if page.alternate and page.alternate != empty %}
+        {% assign counterpart = site.posts | where: 'url', page.alternate | first %}
+        {% assign other_locale = counterpart.locale | default: 'en-CA' %}
+        {% if counterpart and counterpart.alternate == page.url and other_locale != locale %}
+          {% assign original = page.original_language | default: counterpart.original_language | default: 'en-CA' %}
+          {% if original == locale %}"workTranslation"{% else %}"translationOfWork"{% endif %}: {
+            "@type": "BlogPosting",
+            "@id": {{ counterpart.url | absolute_url | append: '#content' | jsonify }},
+            "inLanguage": {{ other_locale | jsonify }},
+            "headline": {{ counterpart.title | jsonify }},
+            "url": {{ counterpart.url | absolute_url | jsonify }}
+          },
+        {% endif %}
+      {% endif %}
       "headline": {{ page.title | jsonify }},
       "image": {{ social_image | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-      {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
+      {% if page.last_modified_at and page.last_modified_at != empty %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
       "author": { "@id": {{ person_id | jsonify }} },
       "mainEntityOfPage": {{ canonical | jsonify }}
       {% elsif page.series_index %}
+      {% assign members = site.posts | where: 'series_url', page.url | sort: 'series_order' %}
+      {% if members.size > 0 %}
+      "hasPart": [
+        {% for member in members %}
+        {
+          "@type": "BlogPosting",
+          "@id": {{ member.url | absolute_url | append: '#content' | jsonify }},
+          "url": {{ member.url | absolute_url | jsonify }},
+          "headline": {{ member.title | jsonify }},
+          "inLanguage": {{ member.locale | default: 'en-CA' | jsonify }},
+          "position": {{ member.series_order | default: forloop.index | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      {% endif %}
       "@type": "CollectionPage",
       "image": {{ social_image | jsonify }},
       "author": { "@id": {{ person_id | jsonify }} }
@@ -71,7 +119,12 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ ui.home | absolute_url | jsonify }} },
-        { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }} }
+        {% assign crumb_position = 2 %}
+        {% if page.series_url and page.series %}
+        { "@type": "ListItem", "position": 2, "name": {{ page.series | jsonify }}, "item": {{ page.series_url | absolute_url | jsonify }} },
+        {% assign crumb_position = 3 %}
+        {% endif %}
+        { "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }} }
       ]
     }{% endif %}
   ]
