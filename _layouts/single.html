@@ -17,6 +17,7 @@ layout: default
     {% if page.series_index or page.series_url %}{% include series.html %}{% endif %}
   </article>
   {% if page.collection == 'posts' %}
+    {% include subscribe.html %}
     {% include share.html %}
     {% if page.bluesky_post and page.bluesky_post != empty %}
       {% include discussion.html %}
