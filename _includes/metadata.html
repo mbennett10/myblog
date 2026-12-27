@@ -25,7 +25,10 @@
 <meta property="og:url" content="{{ canonical | escape }}">
 {% if page.collection == 'posts' %}
   <meta property="article:author" content="{{ ui.about | absolute_url | escape }}">
-  {% assign section = page.categories | first %}
+  {% assign section = page.categories | where_exp: 'category', 'category != "fr"' | first %}
+  {% unless section %}
+    {% if locale == 'fr-CA' %}{% assign section = 'Billets' %}{% else %}{% assign section = 'Essays' %}{% endif %}
+  {% endunless %}
   {% case section %}
     {% when 'church-planting' %}{% assign section = 'Church planting' %}
     {% when 'implantation-eglise' %}{% assign section = 'Implantation d’églises' %}
