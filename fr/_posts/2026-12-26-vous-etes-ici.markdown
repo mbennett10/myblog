@@ -1,5 +1,6 @@
 ---
 date: 2026-12-26 09:00:00 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nuc2ud7s2f
 layout: single
 locale: fr-CA
 title: "Vous êtes ici : situer l’Église sur la carte"

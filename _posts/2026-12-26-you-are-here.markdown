@@ -1,5 +1,6 @@
 ---
 date: 2026-12-26 09:00:00 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nub4qv5c2f
 alternate: /fr/implantation-eglise/vous-etes-ici/
 layout: single
 title: "You Are Here: Finding the Church's Place on the Map"
