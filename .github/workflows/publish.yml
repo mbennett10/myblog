@@ -1,0 +1,50 @@
+name: Publish bilingual blog
+on:
+  push:
+    branches: [main, social-preview-cards]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify social previews
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-liberation
+          sudo chown -R "$USER" _site/assets/images/social
+          npm install --prefix "$RUNNER_TEMP/cards" --ignore-scripts --no-audit --no-fund @napi-rs/canvas@0.1.80 cheerio@1.0.0
+          NODE_PATH="$RUNNER_TEMP/cards/node_modules" node _tools/build-social.cjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
