@@ -6,7 +6,12 @@ layout: default
 <main id="main" class="reader wrap">
   <article>
     {% if page.date %}
-      <div class="label">{% include date.html date=page.date %}</div>
+      <div class="label">
+        {% include date.html date=page.date %}
+        {% if page.collection == 'posts' and page.last_modified_at and page.last_modified_at != empty %}
+          · {% if locale == 'fr-CA' %}Mis à jour le{% else %}Updated{% endif %} {% include date.html date=page.last_modified_at %}
+        {% endif %}
+      </div>
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.collection == 'posts' %}{% include reading-guide.html %}{% endif %}
