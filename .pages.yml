@@ -241,3 +241,45 @@ content:
         type: code
         description: Keep Liquid links and the social include intact.
         options: {format: markdown}
+
+  - name: lately
+    label: Lately · Ces temps-ci
+    type: file
+    path: _data/lately.yml
+    operations: false
+    fields:
+      - name: picks
+        label: Selections
+        description: Drag entries into reading order. The first three featured selections appear on the homepages.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: kind
+            label: Section
+            type: select
+            required: true
+            options:
+              values:
+                - {value: book, label: Books}
+                - {value: podcast, label: Podcasts and episodes}
+                - {value: article, label: Worth sharing}
+                - {value: music, label: On repeat}
+                - {value: project, label: Current projects}
+          - {name: title, label: Title, type: string, required: true}
+          - {name: title_fr, label: French title if different, type: string}
+          - {name: creator, label: Author or creator, type: string}
+          - {name: link, label: Web address or site path, type: string, pattern: '^(https://[^ ]+|/[^/ ][^ ]*)$'}
+          - {name: link_fr, label: French link if different, type: string, pattern: '^(https://[^ ]+|/[^/ ][^ ]*)$'}
+          - {name: artwork, label: Cover or artwork, type: image}
+          - {name: note, label: English note, type: text}
+          - {name: note_fr, label: French note, type: text}
+          - name: status
+            label: Status (optional)
+            type: select
+            options:
+              values: [reading, finished, following, recommended, listening, working]
+          - {name: added, label: Date added, type: date, required: true}
+          - {name: featured, label: Feature on both homepages, type: boolean, default: false}

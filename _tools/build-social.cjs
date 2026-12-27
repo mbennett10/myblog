@@ -90,7 +90,7 @@ function draw(photo, title, label, french, dark) {
 
 async function build() {
   const photo = await loadImage(path.join(root,'assets/images/matt-bennett.jpg'));
-  let articles=0, profiles=0;
+  let articles=0, profiles=0, shelves=0;
   for (const file of html(root)) {
     const $=load(fs.readFileSync(file,'utf8'));
     const meta=k=>$('meta[property="'+k+'"],meta[name="'+k+'"]').attr('content');
@@ -101,6 +101,21 @@ async function build() {
     if (type==='profile') {
       assert(meta('profile:first_name') && meta('profile:last_name'),file);
       profiles++;
+    }
+    if (['/lately/', '/fr/ces-temps-ci/'].includes(url.pathname)) {
+      const image = new URL(meta('og:image'));
+      const filename = french ? 'lately-fr.jpg' : 'lately-en.jpg';
+      assert.equal(image.pathname, '/assets/images/social/'+filename);
+      const graph = JSON.parse($('script[type="application/ld+json"]').first().text())['@graph'];
+      const list = graph.find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement;
+      assert.equal($('.shelf-pick').length, list.length, file);
+      assert.equal($('main.shelf h1').length,1,file);
+      assert.equal($('main.shelf time').length,1,file);
+      assert.equal($('link[hreflang]').length,2,file);
+      const label = french ? 'LECTURES  /  ÉCOUTES  /  PROJETS' : 'READING  /  LISTENING  /  PROJECTS';
+      fs.writeFileSync(path.join(root,'assets/images/social',filename),draw(photo,meta('og:title'),label,french,false));
+      shelves++;
+      console.log('Lately',url.pathname,list.length,'items',filename);
     }
     if (type!=='article') continue;
     articles++;
@@ -132,6 +147,7 @@ async function build() {
       assert.deepEqual([pic.width,pic.height],[1200,630],file);
     }
   }
+  assert.equal(shelves,2,'Expected both Lately pages');
   assert(articles>0 && profiles===2,'Missing essays or bilingual profiles');
   console.log({articles,profiles,generated:used.size});
 }

@@ -1,0 +1,76 @@
+{% assign fr = false %}
+{% if page.locale == 'fr-CA' %}{% assign fr = true %}{% endif %}
+{% assign shelf_locale = page.locale | default: 'en-CA' %}
+{% assign ui = site.data.navigation[shelf_locale] %}
+{% assign picks = site.data.lately.picks %}
+{% assign newest = picks | sort: 'added' | last %}
+{% assign revised = site.data.lately_revision.updated | default: newest.added %}
+{% assign groups = 'book|podcast|article|music|project' | split: '|' %}
+{% assign states = 'reading|finished|following|recommended|listening|working' | split: '|' %}
+{% if fr %}
+  {% assign headings = 'Sur ma table de chevet|Dans mes écouteurs|À découvrir|En boucle|Mes projets' | split: '|' %}
+  {% assign labels = 'Lecture en cours|Lu|Balado suivi|Coup de cœur|À l’écoute|En cours' | split: '|' %}
+  {% assign heading = 'Ces temps-ci' %}
+  {% assign destination = '/fr/ces-temps-ci/' %}
+{% else %}
+  {% assign headings = 'On my nightstand|In my headphones|Worth your time|On repeat|What I’m working on' | split: '|' %}
+  {% assign labels = 'Reading|Finished|Following|Recommended|Listening|In progress' | split: '|' %}
+  {% assign heading = 'Lately' %}
+  {% assign destination = '/lately/' %}
+{% endif %}
+{% if include.compact %}
+  {% assign picks = picks | where: 'featured', true | slice: 0, 3 %}
+  {% assign groups = 'featured' | split: '|' %}
+{% endif %}
+{% capture shelf %}
+{% for kind in groups %}
+  {% assign group_name = headings[forloop.index0] %}
+  {% assign entries = picks %}
+  {% unless include.compact %}{% assign entries = picks | where: 'kind', kind %}{% endunless %}
+  {% if entries.size == 0 %}{% continue %}{% endif %}
+  {% unless include.compact %}<section class="shelf-group" id="{{ kind }}"><h2 class="label">{{ group_name }}</h2>{% endunless %}
+  <div class="shelf-grid">
+  {% for pick in entries %}
+    {% assign name = pick.title %}{% assign note = pick.note %}{% assign href = pick.link %}
+    {% if fr %}
+      {% assign name = pick.title_fr | default: name %}{% assign note = pick.note_fr %}{% assign href = pick.link_fr | default: href %}
+    {% endif %}
+    {% assign status = '' %}
+    {% for key in states %}{% if pick.status == key %}{% assign status = labels[forloop.index0] %}{% endif %}{% endfor %}
+    <article class="shelf-pick">
+      {% if pick.artwork and pick.artwork != empty %}
+        <img class="shelf-art" loading="lazy" src="{{ pick.artwork | relative_url | escape }}" alt="">
+      {% elsif pick.kind == 'book' %}
+        <div class="shelf-book" aria-hidden="true"><span>{{ pick.title | slice: 0 | escape }}</span></div>
+      {% endif %}
+      <div class="shelf-copy">
+        {% if status != empty %}<div class="shelf-status">{{ status }}</div>{% endif %}
+        <h3>{% if href and href != empty %}<a href="{{ href | escape }}">{{ name | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ name | escape }}{% endif %}</h3>
+        {% if pick.creator and pick.creator != empty %}<div class="shelf-by">{{ pick.creator | escape }}</div>{% endif %}
+        {% if note and note != empty %}<p>{{ note | escape | newline_to_br }}</p>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  {% unless include.compact %}</section>{% endunless %}
+{% endfor %}
+{% endcapture %}
+{% if include.compact %}
+  {% if picks.size > 0 %}
+  <section class="shelf-mini" aria-labelledby="lately-heading">
+    <h2 id="lately-heading" class="label">{{ heading }}</h2>
+    {{ shelf }}
+    <a class="more" href="{{ destination | relative_url }}">{% if fr %}Voir toutes mes sélections{% else %}See all my picks{% endif %} <span aria-hidden="true">→</span></a>
+  </section>
+  {% endif %}
+{% else %}
+<main id="main" class="wrap shelf">
+  <header class="shelf-head">
+    <h1>{{ heading }}<em>.</em></h1>
+    <p>{{ page.description | escape }}</p>
+    {% if revised %}<div class="shelf-date">{% if fr %}Mise à jour le{% else %}Last updated{% endif %} {% include date.html date=revised %}</div>{% endif %}
+  </header>
+  {{ shelf | strip_newlines }}
+  <p class="shelf-end">{% if fr %}Une lecture à me suggérer?{% else %}Have something to recommend?{% endif %} <a href="mailto:{{ site.email | escape }}">{% if fr %}Écrivez-moi{% else %}Let me know{% endif %} <span aria-hidden="true">↗</span></a></p>
+</main>
+{% endif %}
