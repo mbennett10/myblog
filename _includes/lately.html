@@ -1,6 +1,7 @@
 {% assign fr = false %}
 {% if page.locale == 'fr-CA' %}{% assign fr = true %}{% endif %}
-{% assign ui = site.data.navigation[page.locale] %}
+{% assign shelf_locale = page.locale | default: 'en-CA' %}
+{% assign ui = site.data.navigation[shelf_locale] %}
 {% assign picks = site.data.lately.picks %}
 {% assign newest = picks | sort: 'added' | last %}
 {% assign revised = site.data.lately_revision.updated | default: newest.added %}
