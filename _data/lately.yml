@@ -1,0 +1,20 @@
+picks:
+  - kind: book
+    title: Chief Inspector Gamache
+    title_fr: Les enquêtes de l’inspecteur Gamache
+    creator: Louise Penny
+    link: https://louisepenny.com/faqs/
+    note: I’m reading Louise Penny’s series in English.
+    note_fr: Je lis la série de Louise Penny en anglais.
+    status: reading
+    added: '2026-12-27'
+    featured: true
+  - kind: book
+    title: Maria Chapdelaine
+    creator: Louis Hémon
+    link: https://www.livres-bq.com/livre/maria-chapdelaine/
+    note: I’m reading this one in French.
+    note_fr: Je lis ce roman en français.
+    status: reading
+    added: '2026-12-27'
+    featured: true
