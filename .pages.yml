@@ -35,6 +35,22 @@ content:
         required: true
         description: "Use Chicago time, e.g. 2026-12-27 08:53:13 -0600 (-0500 in daylight time). Match the filename date."
         pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} [+-][0-9]{4}$'
+      - name: last_modified_at
+        label: Last substantive update
+        type: date
+        default: ""
+        description: Leave blank on first publication. Enter Chicago time only when the essay changes substantially.
+        options:
+          time: true
+          timezone: America/Chicago
+      - name: original_language
+        label: Original language
+        type: select
+        description: Leave blank for English originals. For a French original, choose French on either essay and keep both entries consistent.
+        options:
+          values:
+            - {value: en-CA, label: English}
+            - {value: fr-CA, label: French}
       - name: permalink
         label: Permanent path
         type: string
@@ -93,6 +109,22 @@ content:
         required: true
         description: "Use Chicago time, e.g. 2026-12-27 08:53:13 -0600 (-0500 in daylight time). Match the filename date."
         pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} [+-][0-9]{4}$'
+      - name: last_modified_at
+        label: Last substantive update
+        type: date
+        default: ""
+        description: Leave blank on first publication. Enter Chicago time only when the essay changes substantially.
+        options:
+          time: true
+          timezone: America/Chicago
+      - name: original_language
+        label: Original language
+        type: select
+        description: Leave blank for English originals. For a French original, choose French on either essay and keep both entries consistent.
+        options:
+          values:
+            - {value: en-CA, label: English}
+            - {value: fr-CA, label: French}
       - name: permalink
         label: Permanent path
         type: string
