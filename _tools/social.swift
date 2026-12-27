@@ -79,3 +79,5 @@ try card("manipulation-en", "A SERIES IN NINE ESSAYS", ["Refusing to Be", "*Mani
 try card("manipulation-fr", "UNE SÉRIE EN NEUF ESSAIS", ["Refuser de se", "*laisser manipuler"], 74, dark: true)
 try card("manipulation-01-en", "REFUSING TO BE MANIPULATED  /  01", ["The Business of", "Keeping You", "*Angry"], 75)
 try card("manipulation-01-fr", "REFUSER DE SE LAISSER MANIPULER  /  01", ["Le commerce", "*de l’indignation"], 79)
+try card("manipulation-02-en", "REFUSING TO BE MANIPULATED  /  02", ["What Happens to", "Us When We’re", "*Afraid or Angry"], 74)
+try card("manipulation-02-fr", "REFUSER DE SE LAISSER MANIPULER  /  02", ["Quand la peur", "et la colère", "*s’en mêlent"], 78)
