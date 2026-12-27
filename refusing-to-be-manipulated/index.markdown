@@ -2,6 +2,7 @@
 layout: single
 series_index: true
 featured: true
+feature_order: 1
 locale: en-CA
 title: Refusing to Be Manipulated
 description: Nine essays on how fear and anger shape what we share, how we vote and what we hear in church. What room do we leave for curiosity, disagreement and love?

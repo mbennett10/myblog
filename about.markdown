@@ -3,25 +3,55 @@ social_card: about
 alternate: /fr/a-propos/
 layout: single
 title: About me
-description: Matt Bennett writes about marketing, personal finance, church, and church planting, drawing on twenty years as a pastor and his ongoing ministry.
+description: Matt Bennett is a Canadian living in the Quad Cities. After twenty years as a pastor, he works in digital marketing and writes about faith, persuasion and money.
 permalink: /about/
 ---
-Hi, I’m Matt Bennett. I work in digital marketing at Ascentra Credit Union in the Quad Cities.
+Hi, I’m Matt Bennett.
 
-I spent twenty years as a pastor, and I’m still active in ministry. I’m bivocational by choice. I make my living in marketing so I can serve in ministry without depending on it for income.
+I’m a Canadian living in the American Midwest with my wife and our two daughters. I work in digital marketing at Ascentra Credit Union in the Quad Cities.
 
-One habit I’ve carried from pastoral ministry into marketing is listening for the question someone is really asking.
+For twenty years, I was a pastor.
 
-Say you’re looking for a car loan. You click an ad and land on a page that tells you how competitive the rates are, but the question you came with is still rattling around in your head. *What would the monthly payment be, and can I afford it?*
+There’s considerably more overlap between the two jobs than I would have expected. Both involve trying to understand people, finding the right words and occasionally wondering whether anybody was listening.
 
-That gap between what we want to say and what someone actually wants to know is my favourite part of the job.
+Both professions also spend a surprising amount of time talking about conversion.
 
-I’ve come at it from a few different angles. In Collingwood, Ontario, I helped a local church reach its community and worked on making Community Connection’s websites easier to use. Later, at WordJack Media, I managed digital marketing for more than 40 small and medium-sized businesses.
+I’m still active in ministry. I’m bivocational by choice. I make my living in marketing so I can serve in ministry without depending on it for income.
 
-Here on the blog, I write about marketing, personal finance, and the creative work of finding just the right way to explain something.
+## What interests me
 
-I’ll also be writing about church and church planting. Lately, I’ve been revisiting some things I used to take for granted. If a few neighbours decided to follow Jesus together, what would their life together look like on an ordinary Tuesday? And if we were starting a church today, how much of what I learned to do as a pastor would I bring with me?
+Suppose you click on an ad for a car loan. I can tell you how many people clicked, how many started an application and how many finished it.
 
-If you’ve been asking some of those questions yourself, [send me a note](mailto:{{ site.email }}). I’d love to hear what you’re learning.
+What I’d really like to know is whether you found an answer to the question you came with. *Can I afford this car?*
 
-You can also [find me on LinkedIn](https://www.linkedin.com/in/mgbennett).
+If the answer was no and you closed the page, how would I know we’d been helpful?
+
+I find myself asking similar questions about appeals I made from the pulpit. I knew how much money we’d raised. I knew very little about what it had cost some people to sit through the appeal.
+
+That’s where I started writing [Refusing to Be Manipulated]({{ '/refusing-to-be-manipulated/' | relative_url }}), a series of essays about what we do with people’s attention once we have it.
+
+## Rethinking church
+
+One of the peculiar things about spending twenty years doing something is that you can become quite good at it without regularly stopping to ask why you do it that way.
+
+Lately, I’ve been doing a fair amount of stopping.
+
+If a handful of neighbours decided to follow Jesus together, what would their life together look like on an ordinary Tuesday?
+
+I’m working through that question as I develop plans for [Church Next Door]({{ '/church-next-door/' | relative_url }}). How much of what I learned to do as a pastor would I bring with me? What would I leave behind? And what might I discover I’d overlooked entirely?
+
+## Why I write
+
+Until recently, it had been years since I’d regularly shared my own writing in public.
+
+Writing has a way of exposing the difference between having an opinion about something and having thought it through. Occasionally, I get a few paragraphs into explaining what I think and discover that I’m going to have to change my mind.
+
+I write in English and French. I also keep a [commonplace book]({{ '/commonplace/' | relative_url }}) of things other people have written that I want to be able to find again.
+
+If something you read here gets you thinking, or if you think I’ve missed something, [send me a note](mailto:{{ site.email }}). I’d love to hear from you. You can also [find me on LinkedIn](https://www.linkedin.com/in/mgbennett).
+
+## Start here
+
+- [The Business of Keeping You Angry]({{ '/refusing-to-be-manipulated/the-business-of-keeping-you-angry/' | relative_url }}) — What happens to the people who say no to a fundraising appeal?
+- [The $10 Standing Ovation]({{ '/life/the-ten-dollar-standing-ovation/' | relative_url }}) — An administrator in Haiti had to explain why my students were cheering.
+- [Is It Time to Start Over?]({{ '/church-planting/the-church-and-the-big-ball-of-mud/' | relative_url }}) — How a problem familiar to software developers got me thinking about church.

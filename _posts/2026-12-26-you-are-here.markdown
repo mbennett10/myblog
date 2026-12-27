@@ -8,6 +8,7 @@ description: "Before we can discover where the church needs to go, we need the h
 takeaway: Our calendars and budgets can reveal a gap between what we value and what we do. I look at how to spot that gap in our own churches and at Church Next Door.
 categories: [church-planting]
 series: Church Next Door
+series_url: /church-next-door/
 series_order: 3
 permalink: /church-planting/you-are-here/
 ---

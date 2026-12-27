@@ -1,6 +1,6 @@
 title: Matt Bennett
 email: matt@mattbennett.ca
-description: Matt Bennett is passionate about cultivating connection, conversation, and community.
+description: Matt Bennett writes in English and French about faith, persuasion, money and community.
 baseurl: ""
 url: "https://mattbennett.ca"
 repository: mbennett10/myblog
@@ -17,7 +17,7 @@ plugins:
 
 author:
   name: Matthew Bennett
-  bio: Marketing and digital strategy. Writing about storytelling, personal finance, and creativity.
+  bio: Digital marketer and bivocational minister writing about faith, persuasion and money.
   links:
     - label: Email
       icon: "fas fa-envelope"

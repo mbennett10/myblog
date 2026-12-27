@@ -4,7 +4,7 @@ alternate: /fr/
 layout: home
 photo: /assets/images/matt-bennett.jpg
 photo_alt: Matt Bennett smiling in a sunlit forest
-title: "Matt Bennett | Marketing, Ministry & Everyday Life"
-description: Reflections on marketing, faith, personal finance and community from a digital marketer and bivocational minister.
+title: "Matt Bennett | Faith, Persuasion & Money"
+description: Essays on faith, persuasion, money and life with our neighbours by Matt Bennett, a digital marketer who spent twenty years as a pastor.
 ---
-I work in marketing and digital strategy. I write about how we tell stories, how we think about money, and what I’m learning along the way.
+I spent twenty years as a pastor. These days, I work in digital marketing. I write about faith, persuasion, money and some of the things I’m beginning to question after years of taking them for granted.

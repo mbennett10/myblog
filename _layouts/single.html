@@ -10,6 +10,9 @@ layout: default
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.collection == 'posts' %}{% include reading-guide.html %}{% endif %}
+    {% if page.series == 'Church Next Door' and page.series_url %}
+      <p><em><a href="{{ page.series_url | relative_url }}">{{ page.series }}</a> · {% if locale == 'fr-CA' %}Essai{% else %}Essay{% endif %} {{ page.series_order }}</em></p>
+    {% endif %}
     {{ content }}
     {% if page.series_index or page.series_url %}{% include series.html %}{% endif %}
   </article>

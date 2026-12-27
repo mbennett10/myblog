@@ -3,6 +3,17 @@
 {% if page.series_index %}
   {% assign essays = site.posts | where: 'series_url', page.url %}
   {% assign number = 1 %}
+  {% unless page.parts %}
+    {% assign essays = essays | sort: 'series_order' %}
+    <section class="series-part">
+      <h2>{% if french %}Les essais dans l’ordre{% else %}Essays in order{% endif %}</h2>
+      <ol>
+        {% for essay in essays %}
+          <li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a><br>{{ essay.description | escape }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endunless %}
   {% for part in page.parts %}
     <section class="series-part">
       <div class="label">{% if french %}Partie{% else %}Part{% endif %} {{ forloop.index }}</div>

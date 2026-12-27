@@ -10,6 +10,7 @@ description: Ce que vingt ans de ministère pastoral m’ont appris sur l’Égl
 takeaway: Si on implantait une Église aujourd’hui, qu’est-ce qu’on garderait? Je réfléchis à la façon dont de bonnes idées deviennent des obligations et à notre choix de bâtir Church Next Door autour de repas entre voisins.
 categories: [implantation-eglise]
 series: Church Next Door
+series_url: /fr/church-next-door/
 series_order: 1
 permalink: /fr/implantation-eglise/la-grosse-boule-de-boue/
 alternate: /church-planting/the-church-and-the-big-ball-of-mud/

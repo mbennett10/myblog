@@ -5,7 +5,7 @@ locale: fr-CA
 alternate: /
 photo: /assets/images/matt-bennett.jpg
 photo_alt: Matt Bennett souriant dans un boisé ensoleillé
-title: "Matt Bennett | Marketing, ministère et vie quotidienne"
-description: Réflexions sur le marketing, la foi, les finances personnelles et la vie en communauté d’un spécialiste du marketing numérique engagé dans un ministère bivocationnel.
+title: "Matt Bennett | Foi, persuasion et argent"
+description: Matt Bennett, ancien pasteur et spécialiste du marketing numérique, écrit sur la foi, la persuasion, l’argent et la vie de quartier.
 ---
-Je travaille en marketing et en stratégie numérique. J’écris sur notre façon de raconter des histoires, notre rapport à l’argent et ce que j’apprends en chemin.
+J’ai été pasteur pendant vingt ans. Aujourd’hui, je travaille en marketing numérique. J’écris sur la foi, la persuasion, l’argent et certaines choses que j’ai longtemps tenues pour acquises et que je commence à remettre en question.

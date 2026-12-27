@@ -10,6 +10,7 @@ description: "What twenty years of pastoral ministry taught me about the churchâ
 takeaway: What would we keep if we were starting a church today? I look at how good ideas can become obligations and why weâ€™re starting Church Next Door around neighbours and shared meals.
 categories: [church-planting]
 series: Church Next Door
+series_url: /church-next-door/
 series_order: 1
 permalink: /church-planting/the-church-and-the-big-ball-of-mud/
 ---

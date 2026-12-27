@@ -65,10 +65,10 @@ func card(_ name: String, _ label: String, _ lines: [String], _ size: CGFloat, d
 }
 
 try card("matt-bennett", "ENGLISH  /  FRANÇAIS", ["Matt Bennett"], 98)
-try card("home-en", "MARKETING · MINISTRY · LIFE", ["Hi, I’m Matt."], 102)
-try card("home-fr", "MARKETING · MINISTÈRE · VIE", ["Salut, c’est Matt."], 81)
-try card("about-en", "ABOUT ME", ["Marketing and", "*ministry."], 86)
-try card("about-fr", "À PROPOS DE MOI", ["Marketing et", "*ministère."], 86)
+try card("home-en", "FAITH · PERSUASION · MONEY", ["Hi, I’m Matt."], 102)
+try card("home-fr", "FOI · PERSUASION · ARGENT", ["Salut, c’est Matt."], 81)
+try card("about-en", "ABOUT ME", ["From the pulpit", "*to marketing."], 86)
+try card("about-fr", "À PROPOS DE MOI", ["De la chaire", "*au marketing."], 86)
 try card("welcome-en", "FIRST POST", ["Hello, and", "*welcome."], 94)
 try card("welcome-fr", "PREMIER BILLET", ["Bonjour et", "*bienvenue!"], 94)
 try card("mud-en", "CHURCH NEXT DOOR  /  01", ["Is It Time to Start Over?", "The Church and the", "*Big Ball of Mud"], 58, dark: true)

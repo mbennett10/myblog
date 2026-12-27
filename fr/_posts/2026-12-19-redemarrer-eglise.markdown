@@ -8,6 +8,7 @@ description: Et si le conseil qu’on entend le plus souvent au soutien techniqu
 takeaway: On peut changer de lieu sans changer nos habitudes. Qu’est-ce qu’on garderait? Qu’est-ce qu’on reverrait? Pour moi, tout commence par une question. Qu’est-ce que ça veut dire, suivre Jésus ensemble?
 categories: [implantation-eglise]
 series: Church Next Door
+series_url: /fr/church-next-door/
 series_order: 2
 permalink: /fr/implantation-eglise/redemarrer-eglise/
 alternate: /church-planting/have-you-tried-restarting-the-church/

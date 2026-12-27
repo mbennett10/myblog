@@ -8,6 +8,7 @@ description: "What the most familiar advice in computer troubleshooting might te
 takeaway: A change of venue can leave old habits intact. I explore what we might keep, what we might rethink and why I’d start by asking what it means to follow Jesus together.
 categories: [church-planting]
 series: Church Next Door
+series_url: /church-next-door/
 series_order: 2
 permalink: /church-planting/have-you-tried-restarting-the-church/
 ---

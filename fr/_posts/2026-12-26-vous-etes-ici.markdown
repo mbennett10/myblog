@@ -8,6 +8,7 @@ description: Avant de décider où l’Église devrait aller, il faut avoir l’
 takeaway: Nos horaires et nos budgets en disent long sur nos priorités. Comment repérer l’écart entre ce qu’on dit et ce qu’on fait, dans nos Églises comme à Church Next Door?
 categories: [implantation-eglise]
 series: Church Next Door
+series_url: /fr/church-next-door/
 series_order: 3
 permalink: /fr/implantation-eglise/vous-etes-ici/
 alternate: /church-planting/you-are-here/

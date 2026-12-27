@@ -2,6 +2,7 @@
 layout: single
 series_index: true
 featured: true
+feature_order: 1
 locale: fr-CA
 title: Refuser de se laisser manipuler
 description: Neuf essais sur la peur, la colère et l’indignation dans les médias, en politique et à l’église. Quelle place reste-t-il pour la curiosité, le désaccord et l’amour?
