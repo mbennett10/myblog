@@ -7,14 +7,35 @@
 <meta name="description" content="{{ seo_description }}">
 <meta name="author" content="{{ site.author.name | escape }}">
 <link rel="canonical" href="{{ canonical | escape }}">
-<meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+{% assign share_title = page.social_title | strip | escape | default: page_title %}
+{% assign share_description = page.social_description | strip | escape | default: seo_description %}
+{% assign share_type = 'website' %}
+{% if page.collection == 'posts' %}
+  {% assign share_type = 'article' %}
+{% elsif page.url == ui.about %}
+  {% assign share_type = 'profile' %}
+  <meta property="profile:first_name" content="Matthew">
+  <meta property="profile:last_name" content="Bennett">
+{% endif %}
+<meta property="og:type" content="{{ share_type }}">
 <meta property="og:locale" content="{{ locale | replace: '-', '_' }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:title" content="{{ page_title }}">
-<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:title" content="{{ share_title }}">
+<meta property="og:description" content="{{ share_description }}">
 <meta property="og:url" content="{{ canonical | escape }}">
 {% if page.collection == 'posts' %}
-  <meta property="article:author" content="{{ site.author.name | escape }}">
+  <meta property="article:author" content="{{ ui.about | absolute_url | escape }}">
+  {% assign section = page.categories | first %}
+  {% case section %}
+    {% when 'church-planting' %}{% assign section = 'Church planting' %}
+    {% when 'implantation-eglise' %}{% assign section = 'Implantation d’églises' %}
+    {% when 'update' %}{% if locale == 'fr-CA' %}{% assign section = 'Actualités' %}{% else %}{% assign section = 'Updates' %}{% endif %}
+    {% else %}{% assign section = section | replace: '-', ' ' | capitalize %}
+  {% endcase %}
+  {% if section and section != empty %}<meta property="article:section" content="{{ section | escape }}">{% endif %}
+  {% assign topics = page.tags | uniq %}
+  {% for topic in topics %}{% if topic != empty %}<meta property="article:tag" content="{{ topic | escape }}">{% endif %}{% endfor %}
+  {% if page.series and page.series != empty %}{% unless topics contains page.series %}<meta property="article:tag" content="{{ page.series | escape }}">{% endunless %}{% endif %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   {% if page.last_modified_at and page.last_modified_at != empty %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 {% endif %}
