@@ -1,5 +1,6 @@
 ---
 date: 2026-12-27 08:53:13 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nv2242ik2f
 layout: "single"
 title: "What Happens to Us When We’re Afraid or Angry"
 description: "Why do I want to see the whole video when I admire the speaker, yet find a short clip convincing when I already think he’s a fool?"

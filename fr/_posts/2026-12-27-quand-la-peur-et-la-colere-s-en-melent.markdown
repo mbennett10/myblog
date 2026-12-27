@@ -1,5 +1,6 @@
 ---
 date: 2026-12-27 08:53:13 -0600
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nv366tmk2f
 layout: "single"
 locale: "fr-CA"
 title: "Quand la peur et la colère s’en mêlent"
