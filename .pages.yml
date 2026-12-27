@@ -27,8 +27,8 @@ content:
       - name: published
         label: Publish on the site
         type: boolean
-        default: false
-        description: Turn off for drafts. Existing posts without this key are public. Check this before saving. Git history is public in a public repo.
+        default: true
+        description: Turn off before creating a draft. Saving on main publishes immediately when enabled. Drafts committed to a public repository are still visible on GitHub.
       - name: date
         label: Publication time
         type: string
@@ -85,8 +85,8 @@ content:
       - name: published
         label: Publish on the site
         type: boolean
-        default: false
-        description: Turn off for drafts. Existing posts without this key are public. Check this before saving. Git history is public in a public repo.
+        default: true
+        description: Turn off before creating a draft. Saving on main publishes immediately when enabled. Drafts committed to a public repository are still visible on GitHub.
       - name: date
         label: Publication time
         type: string
