@@ -1,0 +1,6 @@
+---
+layout: null
+locale: en-CA
+sitemap: false
+---
+{% include essays-rss.xml %}

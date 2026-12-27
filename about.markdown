@@ -48,10 +48,12 @@ Writing has a way of exposing the difference between having an opinion about som
 
 I write in English and French. I also keep a [commonplace book]({{ '/commonplace/' | relative_url }}) of things other people have written that I want to be able to find again.
 
-If something you read here gets you thinking, or if you think I’ve missed something, [send me a note](mailto:{{ site.email }}). I’d love to hear from you. You can also [find me on LinkedIn](https://www.linkedin.com/in/mgbennett).
+If something you read here gets you thinking, or if you think I’ve missed something, [send me a note](mailto:{{ site.email }}). I’d love to hear from you.
 
 ## Start here
 
 - [The Business of Keeping You Angry]({{ '/refusing-to-be-manipulated/the-business-of-keeping-you-angry/' | relative_url }}) — What happens to the people who say no to a fundraising appeal?
 - [The $10 Standing Ovation]({{ '/life/the-ten-dollar-standing-ovation/' | relative_url }}) — An administrator in Haiti had to explain why my students were cheering.
 - [Is It Time to Start Over?]({{ '/church-planting/the-church-and-the-big-ball-of-mud/' | relative_url }}) — How a problem familiar to software developers got me thinking about church.
+
+{% include about-social.html %}
