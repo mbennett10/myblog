@@ -2,6 +2,7 @@
   <small>© {{ site.time | date: '%Y' }} {{ site.title }}</small>
   <nav aria-label="{{ ui.connect }}">
     {% for link in site.author.links %}
+      {% unless link.label == 'Email' or link.label == 'LinkedIn' or link.label == 'Bluesky' %}{% continue %}{% endunless %}
       <a href="{{ link.url }}">{% if link.label == 'Email' %}{{ ui.email }}{% else %}{{ link.label }}{% endif %}</a>
     {% endfor %}
     <a href="{{ ui.feed | relative_url }}">RSS</a>

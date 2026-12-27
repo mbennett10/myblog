@@ -1,0 +1,17 @@
+{% assign signup = site.data.mailerlite[locale] | strip %}
+{% assign other_signup = site.data.mailerlite[ui.other] | strip %}
+{% unless signup == empty %}
+  <section class="subscribe" aria-labelledby="subscribe-heading">
+    {% if locale == 'fr-CA' %}
+      <h2 id="subscribe-heading">Mes textes par courriel</h2>
+      <p>Je vous écrirai quand je publierai un nouveau texte en français. Vous pourrez vous désabonner en tout temps.</p>
+      <a class="subscribe-link" href="{{ signup | escape }}">M’abonner</a>
+      {% if other_signup != empty %}<a lang="en" href="{{ other_signup | escape }}">Subscribe in English</a>{% endif %}
+    {% else %}
+      <h2 id="subscribe-heading">Get new essays by email</h2>
+      <p>I’ll send you a note when I publish a new essay in English. You can unsubscribe anytime.</p>
+      <a class="subscribe-link" href="{{ signup | escape }}">Subscribe</a>
+      {% if other_signup != empty %}<a lang="fr" href="{{ other_signup | escape }}">M’abonner en français</a>{% endif %}
+    {% endif %}
+  </section>
+{% endunless %}
