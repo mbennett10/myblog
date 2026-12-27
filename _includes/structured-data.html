@@ -94,6 +94,27 @@
       "@type": "CollectionPage",
       "image": {{ social_image | jsonify }},
       "author": { "@id": {{ person_id | jsonify }} }
+      {% elsif page.lately %}
+      "@type": "CollectionPage",
+      "image": {{ social_image | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      {% if site.data.lately_revision.updated %}"dateModified": {{ site.data.lately_revision.updated | jsonify }},{% endif %}
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": [
+          {% for pick in site.data.lately.picks %}
+            {% assign pick_name = pick.title %}{% assign pick_link = pick.link %}
+            {% if locale == 'fr-CA' %}
+              {% assign pick_name = pick.title_fr | default: pick_name %}
+              {% assign pick_link = pick.link_fr | default: pick_link %}
+            {% endif %}
+            { "@type": "ListItem", "position": {{ forloop.index }},
+              "name": {{ pick_name | jsonify }}{% if pick_link and pick_link != empty %},
+              "url": {{ pick_link | absolute_url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
       {% elsif page.layout == 'commonplace' %}
       "@type": "CollectionPage",
       "author": { "@id": {{ person_id | jsonify }} }
