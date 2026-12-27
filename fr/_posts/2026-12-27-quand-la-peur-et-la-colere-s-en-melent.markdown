@@ -1,20 +1,27 @@
 ---
+title: Quand la peur et la colère s’en mêlent
+published: false
 date: 2026-12-27 08:53:13 -0600
-bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nv366tmk2f
-layout: "single"
-locale: "fr-CA"
-title: "Quand la peur et la colère s’en mêlent"
-description: "Pourquoi est-ce que je veux voir la vidéo au complet quand j’estime la personne qui parle, alors qu’un extrait me suffit quand elle m’agace?"
-takeaway: "Je pensais que la peur et la colère nous empêchaient de réfléchir. En cherchant des preuves, j’ai fini par me demander comment je vérifie une nouvelle avant de la partager."
-categories: ["marketing"]
-series: "Refuser de se laisser manipuler"
+permalink: /fr/refuser-de-se-laisser-manipuler/quand-la-peur-et-la-colere-s-en-melent/
+alternate: /refusing-to-be-manipulated/what-happens-to-us-when-were-afraid-or-angry/
+description: >-
+  Pourquoi est-ce que je veux voir la vidéo au complet quand j’estime la
+  personne qui parle, alors qu’un extrait me suffit quand elle m’agace?
+takeaway: >-
+  Je pensais que la peur et la colère nous empêchaient de réfléchir. En
+  cherchant des preuves, j’ai fini par me demander comment je vérifie une
+  nouvelle avant de la partager.
+categories:
+  - marketing
+tags: []
+series: Refuser de se laisser manipuler
+series_url: /fr/refuser-de-se-laisser-manipuler/
 series_order: 2
-series_url: "/fr/refuser-de-se-laisser-manipuler/"
-social_card: "manipulation-02"
-permalink: "/fr/refuser-de-se-laisser-manipuler/quand-la-peur-et-la-colere-s-en-melent/"
-alternate: "/refusing-to-be-manipulated/what-happens-to-us-when-were-afraid-or-angry/"
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5nv366tmk2f
+social_card: manipulation-02
+layout: single
+locale: fr-CA
 ---
-
 *[Refuser de se laisser manipuler]({{ page.series_url | relative_url }}) · Essai 2 sur 9 · Comprendre la manipulation*
 
 Je vous dois une rectification au sujet d’une phrase que je n’ai jamais publiée.
