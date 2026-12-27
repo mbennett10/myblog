@@ -1,14 +1,21 @@
-{% assign card = page.social_card %}
-{% if card == nil and page.series == 'Church Next Door' %}
-  {% assign card = 'church' %}
-{% endif %}
+{% assign card = page.social_card | strip %}
 {% assign language = locale | slice: 0, 2 %}
+{% assign custom_image = page.social_image | default: page.header.og_image | default: page.header.teaser %}
 {% assign filename = 'matt-bennett' %}
-{% if card %}
+{% assign generated = false %}
+{% if card != empty %}
   {% assign filename = card | append: '-' | append: language %}
 {% endif %}
 {% assign card_path = '/assets/images/social/' | append: filename | append: '.jpg' %}
-{% assign social_image = page.header.og_image | default: page.header.teaser | default: card_path | absolute_url %}
+{% if page.collection == 'posts' and custom_image == nil %}
+  {% assign design = site.static_files | where: 'path', card_path | first %}
+  {% if card == empty or design == nil %}
+    {% assign generated = true %}
+    {% assign key = page.url | slugify: 'latin' | truncate: 120, '' %}
+    {% assign card_path = '/assets/images/social/auto/' | append: key | append: '-' | append: language | append: '.jpg' %}
+  {% endif %}
+{% endif %}
+{% assign social_image = custom_image | default: card_path | absolute_url %}
 {% capture image_alt -%}
   {%- if language == 'fr' -%}
     Matt Bennett souriant dans un boisé. {% case card %}{% when 'home' %}Foi · Persuasion · Argent. Salut, c’est Matt.{% when 'about' %}De la chaire au marketing.{% when 'church' %}Church Next Door — Implantation d’Églises.{% when 'welcome', 'mud', 'manipulation', 'manipulation-01', 'manipulation-02' %}{{ page_title }}{% else %}Blogue bilingue.{% endcase %}
@@ -16,16 +23,24 @@
     Matt Bennett smiling in the woods. {% case card %}{% when 'home' %}Faith · Persuasion · Money. Hi, I’m Matt.{% when 'about' %}From the pulpit to marketing.{% when 'church' %}Church Next Door — Church planting.{% when 'welcome', 'mud', 'manipulation', 'manipulation-01', 'manipulation-02' %}{{ page_title }}{% else %}Bilingual blog.{% endcase %}
   {%- endif -%}
 {%- endcapture %}
+{% if generated %}
+  {% capture image_alt %}{% if language == 'fr' %}Portrait de Matt Bennett et titre de l’article{% else %}Matt Bennett’s portrait and essay title{% endif %} · {{ share_title }}{% endcapture %}
+{% elsif custom_image %}
+  {% assign image_alt = page.header.image_description | default: share_title %}
+{% endif %}
+{% assign image_alt = page.social_image_alt | default: image_alt | escape_once %}
 <meta property="og:image" content="{{ social_image | escape }}">
+{% unless custom_image %}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ page.header.image_description | default: image_alt | escape_once }}">
+{% endunless %}
+<meta property="og:image:alt" content="{{ image_alt }}">
 {% if page.alternate %}
 <meta property="og:locale:alternate" content="{{ ui.other | replace: '-', '_' }}">
 {% endif %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title }}">
-<meta name="twitter:description" content="{{ seo_description }}">
+<meta name="twitter:title" content="{{ share_title }}">
+<meta name="twitter:description" content="{{ share_description }}">
 <meta name="twitter:image" content="{{ social_image | escape }}">
-<meta name="twitter:image:alt" content="{{ page.header.image_description | default: image_alt | escape_once }}">
+<meta name="twitter:image:alt" content="{{ image_alt }}">

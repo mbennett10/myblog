@@ -77,10 +77,26 @@ content:
       - {name: series_order, label: Position in series, type: number}
       - {name: seo_title, label: SEO title override, type: string}
       - {name: bluesky_post, label: Bluesky discussion URL, type: string}
+      - name: social_title
+        label: Social sharing headline
+        type: string
+        description: Optional. Used for Open Graph, X and automatic cards. Leave blank to use the essay title.
+      - name: social_description
+        label: Social sharing description
+        type: text
+        description: Optional. Leave blank to use the search description.
+      - name: social_image
+        label: Custom sharing image
+        type: image
+        description: Optional. A 1200 × 630 JPEG or PNG takes priority over existing and automatic cards.
+      - name: social_image_alt
+        label: Sharing image alt text
+        type: string
+        description: Describe your custom image and any words on it in the language of this essay.
       - name: social_card
         label: Social card name
         type: string
-        description: "Existing image prefix only. The theme adds -en.jpg."
+        description: "Leave blank for an automatic card, or enter an existing design prefix. The theme adds -en.jpg."
       - {name: layout, type: string, hidden: true, default: single}
 
   - name: essays-fr
@@ -151,10 +167,26 @@ content:
       - {name: series_order, label: Position in series, type: number}
       - {name: seo_title, label: SEO title override, type: string}
       - {name: bluesky_post, label: Bluesky discussion URL, type: string}
+      - name: social_title
+        label: Social sharing headline
+        type: string
+        description: Optional. Used for Open Graph, X and automatic cards. Leave blank to use the essay title.
+      - name: social_description
+        label: Social sharing description
+        type: text
+        description: Optional. Leave blank to use the search description.
+      - name: social_image
+        label: Custom sharing image
+        type: image
+        description: Optional. A 1200 × 630 JPEG or PNG takes priority over existing and automatic cards.
+      - name: social_image_alt
+        label: Sharing image alt text
+        type: string
+        description: Describe your custom image and any words on it in the language of this essay.
       - name: social_card
         label: Social card name
         type: string
-        description: "Existing image prefix only. The theme adds -fr.jpg."
+        description: "Leave blank for an automatic card, or enter an existing design prefix. The theme adds -fr.jpg."
       - {name: layout, type: string, hidden: true, default: single}
       - {name: locale, type: string, hidden: true, default: fr-CA}
 
