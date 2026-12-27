@@ -1,0 +1,179 @@
+# Jekyll uses the directory, locale and explicit permalink independently.
+# Preserve unlisted template metadata on both posts and fixed pages.
+settings:
+  content:
+    merge: true
+
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: essays-en
+    label: English essays
+    type: collection
+    path: _posts
+    subfolders: false
+    filename:
+      template: "{year}-{month}-{day}-{primary}.markdown"
+      field: create
+    operations: {rename: false, delete: false}
+    view:
+      primary: title
+      fields: [title, date, series]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - name: published
+        label: Publish on the site
+        type: boolean
+        default: false
+        description: Turn off for drafts. Existing posts without this key are public. Check this before saving. Git history is public in a public repo.
+      - name: date
+        label: Publication time
+        type: string
+        required: true
+        description: "Use Chicago time, e.g. 2026-12-27 08:53:13 -0600 (-0500 in daylight time). Match the filename date."
+        pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} [+-][0-9]{4}$'
+      - name: permalink
+        label: Permanent path
+        type: string
+        required: true
+        pattern: '^/[^ ]+/$'
+        description: "Keep existing paths unchanged. Example /life/an-essay/"
+      - name: alternate
+        label: French translation path
+        type: string
+        description: Link both translations to each other using paths beginning and ending with a slash.
+      - {name: description, label: Search and homepage description, type: text}
+      - {name: takeaway, label: Reading guide summary, type: text}
+      - name: body
+        label: Essay
+        type: rich-text
+        options:
+          preserve:
+            - {start: "{{", end: "}}"}
+            - {start: "{%", end: "%}"}
+      - {name: categories, type: string, list: true}
+      - {name: tags, type: string, list: true}
+      - {name: series, label: Series title, type: string}
+      - {name: series_url, label: Series landing path, type: string}
+      - {name: series_order, label: Position in series, type: number}
+      - {name: seo_title, label: SEO title override, type: string}
+      - {name: bluesky_post, label: Bluesky discussion URL, type: string}
+      - name: social_card
+        label: Social card name
+        type: string
+        description: "Existing image prefix only. The theme adds -en.jpg."
+      - {name: layout, type: string, hidden: true, default: single}
+
+  - name: essays-fr
+    label: Articles en français
+    type: collection
+    path: fr/_posts
+    subfolders: false
+    filename:
+      template: "{year}-{month}-{day}-{primary}.markdown"
+      field: create
+    operations: {rename: false, delete: false}
+    view:
+      primary: title
+      fields: [title, date, series]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - name: published
+        label: Publish on the site
+        type: boolean
+        default: false
+        description: Turn off for drafts. Existing posts without this key are public. Check this before saving. Git history is public in a public repo.
+      - name: date
+        label: Publication time
+        type: string
+        required: true
+        description: "Use Chicago time, e.g. 2026-12-27 08:53:13 -0600 (-0500 in daylight time). Match the filename date."
+        pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} [+-][0-9]{4}$'
+      - name: permalink
+        label: Permanent path
+        type: string
+        required: true
+        pattern: '^/fr/[^ ]+/$'
+        description: "Keep existing paths unchanged. Example /fr/vie/un-article/"
+      - name: alternate
+        label: English translation path
+        type: string
+        description: Link both translations to each other using paths beginning and ending with a slash.
+      - {name: description, label: Search and homepage description, type: text}
+      - {name: takeaway, label: Reading guide summary, type: text}
+      - name: body
+        label: Essay
+        type: rich-text
+        options:
+          preserve:
+            - {start: "{{", end: "}}"}
+            - {start: "{%", end: "%}"}
+      - {name: categories, type: string, list: true}
+      - {name: tags, type: string, list: true}
+      - {name: series, label: Series title, type: string}
+      - {name: series_url, label: Series landing path, type: string}
+      - {name: series_order, label: Position in series, type: number}
+      - {name: seo_title, label: SEO title override, type: string}
+      - {name: bluesky_post, label: Bluesky discussion URL, type: string}
+      - name: social_card
+        label: Social card name
+        type: string
+        description: "Existing image prefix only. The theme adds -fr.jpg."
+      - {name: layout, type: string, hidden: true, default: single}
+      - {name: locale, type: string, hidden: true, default: fr-CA}
+
+  - name: home-en
+    label: Homepage
+    type: file
+    path: index.markdown
+    operations: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: description, type: text}
+      - {name: photo, type: image}
+      - {name: photo_alt, label: Portrait alt text, type: string}
+      - {name: body, label: Introduction, type: text}
+
+  - name: home-fr
+    label: Accueil
+    type: file
+    path: fr/index.markdown
+    operations: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: description, type: text}
+      - {name: photo, type: image}
+      - {name: photo_alt, label: Portrait alt text, type: string}
+      - {name: body, label: Introduction, type: text}
+
+  - name: about-en
+    label: About me
+    type: file
+    path: about.markdown
+    operations: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: description, type: text}
+      - name: body
+        label: Biography
+        type: code
+        description: Keep Liquid links and the social include intact.
+        options: {format: markdown}
+
+  - name: about-fr
+    label: À propos
+    type: file
+    path: fr/a-propos.markdown
+    operations: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: description, type: text}
+      - name: body
+        label: Biography
+        type: code
+        description: Keep Liquid links and the social include intact.
+        options: {format: markdown}
