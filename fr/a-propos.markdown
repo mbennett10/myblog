@@ -49,10 +49,12 @@ Jusqu’à tout récemment, ça faisait des années que je n’avais pas publié
 
 J’écris en français et en anglais. Je tiens aussi un [carnet]({{ '/fr/carnet/' | relative_url }}) où je rassemble des textes que j’aimerais pouvoir retrouver facilement.
 
-Si un texte vous fait réfléchir ou si vous pensez que quelque chose m’a échappé, [écrivez-moi](mailto:{{ site.email }}). J’aimerais vous lire. Vous pouvez aussi [me retrouver sur LinkedIn](https://www.linkedin.com/in/mgbennett).
+Si un texte vous fait réfléchir ou si vous pensez que quelque chose m’a échappé, [écrivez-moi](mailto:{{ site.email }}). J’aimerais vous lire.
 
 ## Par où commencer?
 
 - [Le commerce de l’indignation]({{ '/fr/refuser-de-se-laisser-manipuler/le-commerce-de-l-indignation/' | relative_url }}) — Que se passe-t-il pour les gens qui disent non à un appel aux dons?
 - [Une ovation pour 10 $]({{ '/fr/vie/une-ovation-pour-dix-dollars/' | relative_url }}) — En Haïti, il a fallu qu’on m’explique pourquoi toute une salle d’étudiants m’applaudissait.
 - [Est-il temps de repartir à neuf?]({{ '/fr/implantation-eglise/la-grosse-boule-de-boue/' | relative_url }}) — Comment un problème familier aux programmeurs m’a amené à réfléchir à l’Église.
+
+{% include about-social.html %}

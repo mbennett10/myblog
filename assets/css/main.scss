@@ -353,3 +353,23 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .series-part li::marker { color: var(--accent); }
 .series-part small { display: inline-block; font: .85rem system-ui, sans-serif; margin-left: .5em; }
 .series-nav { display: grid; gap: .8rem; font: 600 1rem/1.5 system-ui, sans-serif; }
+
+.subscribe {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.25rem;
+}
+.subscribe h2, .subscribe p { margin: 0; flex-basis: 100%; }
+.subscribe h2 { font: 600 1.75rem/1.2 var(--serif); color: var(--ink); }
+.subscribe a { font-size: .95rem; }
+.subscribe-link {
+  padding: .65rem 1.4rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.subscribe-link:hover { background: var(--accent); color: var(--paper); }

@@ -1,0 +1,25 @@
+{%- assign language = page.locale -%}
+{%- assign ui = site.data.navigation[language] -%}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.title | xml_escape }} — {{ ui.writing | default: language | xml_escape }}</title>
+  <link>{{ ui.home | absolute_url | xml_escape }}</link>
+  <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+  <language>{{ language }}</language>
+  <description>{% if language == 'fr-CA' %}Les derniers textes de Matt Bennett{% else %}Latest essays by Matt Bennett{% endif %}</description>
+  {% assign count = 0 %}
+  {% for post in site.posts %}
+    {% assign post_locale = post.locale | default: 'en-CA' %}
+    {% unless post_locale == language %}{% continue %}{% endunless %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url | xml_escape }}</link>
+      <guid>{{ post.url | absolute_url | xml_escape }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ post.description | default: post.excerpt | strip_html | xml_escape }}</description>
+    </item>
+    {% assign count = count | plus: 1 %}
+    {% if count == 10 %}{% break %}{% endif %}
+  {% endfor %}
+</channel>
+</rss>
