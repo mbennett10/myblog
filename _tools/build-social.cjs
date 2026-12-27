@@ -63,6 +63,18 @@ function draw(photo, title, label, french, dark) {
     size=34;
     if(lines.length>7) lines=[...lines.slice(0,6),lines[6].slice(0,30)+'…'];
   }
+  // Balance the last two lines without splitting words or exceeding the frame.
+  if (lines.length>1) {
+    const previous = lines.at(-2).split(' ');
+    while (previous.length>1) {
+      const candidate = previous.at(-1)+' '+lines.at(-1);
+      const width = s=>ctx.measureText(s).width;
+      if (width(candidate)>620 || width(candidate)>=width(lines.at(-2))) break;
+      previous.pop();
+      lines[lines.length-2]=previous.join(' ');
+      lines[lines.length-1]=candidate;
+    }
+  }
   const step = size*1.08;
   const y = 349-(lines.length-1)*step/2;
   const tagY = y-size*.55-30;
@@ -97,6 +109,7 @@ async function build() {
       assert.equal(meta('og:'+field),meta('twitter:'+field),file);
     }
     assert.equal(meta('article:author'),url.origin+(french?'/fr/a-propos/':'/about/'),file);
+    assert(meta('article:section') && meta('article:section')!=='Fr','Invalid section in '+file);
     const image=new URL(meta('og:image'));
     if (image.origin!==url.origin) continue;
     const target=path.resolve(root,'.'+decodeURIComponent(image.pathname));
