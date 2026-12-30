@@ -22,8 +22,11 @@ en-CA:
   copied: Link copied!
   manual_copy: Select and copy this link
   cookies: Cookie settings
-  question: May I use Google Analytics?
-  details: Analytics cookies help me understand which articles people read. If you accept, Google receives page visits and browser information. You can change your choice in the footer.
+  translation: Lire en français
+  follow_feed: Follow by RSS
+  question: May I use Google Analytics cookies?
+  learn: What I measure
+  details: If you accept, Google receives information about page visits, reading progress, clicks on subscription, language and RSS links, and your browser. You can change your choice in the footer.
   accept: Accept
   decline: Decline
   home: /
@@ -85,8 +88,11 @@ fr-CA:
   copied: Lien copié!
   manual_copy: Sélectionnez et copiez ce lien
   cookies: Gestion des témoins
-  question: Puis-je utiliser Google Analytics?
-  details: Les témoins d’analyse m’aident à savoir quels articles sont lus. Si vous acceptez, Google reçoit des renseignements sur les pages consultées et votre navigateur. Vous pouvez changer d’avis au bas de la page.
+  translation: Read in English
+  follow_feed: Suivre par RSS
+  question: Puis-je utiliser les témoins de Google Analytics?
+  learn: Ce que je mesure
+  details: Si vous acceptez, Google reçoit des renseignements sur les pages consultées, votre progression dans les articles, vos clics sur les liens d’abonnement, de langue et de flux RSS ainsi que votre navigateur. Vous pouvez changer d’avis au bas de la page.
   accept: Accepter
   decline: Refuser
   home: /fr/

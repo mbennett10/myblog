@@ -25,8 +25,8 @@
 <body id="top">
   <nav class="skip-links"><a href="#main">{{ ui.skip }}</a></nav>
   {% include masthead.html %}
-  {% if analytics_enabled %}{% include analytics.html %}{% endif %}
   {{ content }}
   <footer class="page__footer">{% include footer.html %}</footer>
+  {% if analytics_enabled %}{% include analytics.html %}{% endif %}
 </body>
 </html>

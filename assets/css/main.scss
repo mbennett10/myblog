@@ -57,7 +57,7 @@ html { scroll-padding-top: 5rem; }
 .to-top[hidden] { visibility: hidden; }
 .to-top:hover { background: var(--accent); }
 @media (min-width: 861px) {
-  .to-top { position: fixed; right: 2rem; bottom: 2rem; }
+  .to-top { position: fixed; right: 2rem; bottom: calc(2rem + var(--consent-height, 0px)); }
 }
 .brand, nav a, .entry a { text-decoration: none; }
 .brand { gap: .75rem; font: bold 1.55rem var(--serif); letter-spacing: -.045em; }
@@ -211,17 +211,30 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
   :lang(fr).intro h1 { font-size: 11.5vw; }
 }
 
+html { scroll-padding-bottom: var(--consent-height, 0px); }
 #analytics-choice:not([hidden]) {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
   display: flex;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
   align-items: center;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: .95rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  max-width: 44rem;
+  max-height: 45vh;
+  overflow: auto;
+  padding: .85rem 1.15rem max(.85rem, env(safe-area-inset-bottom));
+  border: 1px solid var(--rule);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--paper);
+  box-shadow: 0 -.2rem 1.2rem rgba(24,59,51,.09);
+  font-size: .925rem;
+  line-height: 1.4;
 }
-#analytics-choice > div:first-child { flex: 1 1 32rem; }
-#analytics-choice p { margin: .25rem 0 0; }
+#analytics-choice > div:first-child { flex: 1 1 22rem; }
+#analytics-choice summary { cursor: pointer; color: var(--accent); padding-top: .25rem; }
+#analytics-choice p { margin: .4rem 0; }
 .choices { display: flex; gap: .75rem; }
 .choices button, #analytics-settings {
   font: inherit;
@@ -297,7 +310,23 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
   font: 1rem/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   overflow-wrap: anywhere;
 }
-.reading-time { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); }
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 3px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none; }
+}
+.private-reply { margin: 0 0 2rem; }
+.private-reply a { display: inline-block; color: var(--accent); font-weight: 600; }
+.reading-time { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); }
+.reading-time a { margin-left: auto; }
 .reading-time svg { color: var(--accent); }
 .reading-guide p { margin: .65rem 0 0; }
 .reading-guide details { margin-top: 1rem; border-top: 1px solid var(--rule); }

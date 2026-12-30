@@ -18,5 +18,5 @@
     {% endif %}
   </nav>
   {% assign other_ui = site.data.navigation[ui.other] %}
-  <a class="language" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>
+  <a class="language" data-event="language_switch" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>
 </header>

@@ -8,6 +8,9 @@
       <path d="M12 6.5V12l3.5 2"/>
     </svg>
     {% if minutes == 1 %}{{ ui.minute }}{% else %}{{ ui.minutes | replace: '%n', minutes }}{% endif %}
+    {% if page.alternate %}
+      <a lang="{{ ui.other }}" hreflang="{{ ui.other }}" data-event="language_switch" href="{{ page.alternate | relative_url }}">{{ ui.translation }}</a>
+    {% endif %}
   </div>
   {% assign overview = page.takeaway | default: page.description %}
   {% if overview %}<p>{{ overview | escape }}</p>{% endif %}

@@ -4,7 +4,7 @@ layout: default
 {% assign locale = page.locale | default: 'en-CA' %}
 {% assign ui = site.data.navigation[locale] %}
 <main id="main" class="reader wrap">
-  <article>
+  <article{% if page.collection == 'posts' %} data-essay{% endif %}>
     {% if page.date %}
       <div class="label">
         {% include date.html date=page.date %}
@@ -18,10 +18,18 @@ layout: default
     {% if page.series == 'Church Next Door' and page.series_url %}
       <p><em><a href="{{ page.series_url | relative_url }}">{{ page.series }}</a> · {% if locale == 'fr-CA' %}Essai{% else %}Essay{% endif %} {{ page.series_order }}</em></p>
     {% endif %}
-    {{ content }}
+    {% if page.collection == 'posts' %}
+      <div class="reading-progress" aria-hidden="true"></div>
+      <div class="essay-body">{{ content }}</div>
+    {% else %}
+      {{ content }}
+    {% endif %}
     {% if page.series_index or page.series_url %}{% include series.html %}{% endif %}
   </article>
   {% if page.collection == 'posts' %}
+    <p class="private-reply">{{ ui.invitation }}
+      <a href="mailto:{{ site.email }}?subject={{ page.title | url_encode | replace: '+', '%20' }}">{{ ui.private }}</a>
+    </p>
     {% include subscribe.html %}
     {% include share.html %}
     {% if page.bluesky_post and page.bluesky_post != empty %}
