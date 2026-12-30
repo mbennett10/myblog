@@ -28,6 +28,32 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - run: mv _site "$RUNNER_TEMP/baseline"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.1'
+          bundler-cache: true
+      - name: Build site with locked dependencies
+        env:
+          JEKYLL_ENV: production
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bundle exec jekyll build --trace
+      - name: Compare rendered site with Pages
+        run: |
+          python3 - <<'PY'
+          import pathlib, os, difflib, re
+          def files(root):
+              return {str(p.relative_to(root)):p for p in root.rglob('*') if p.is_file()}
+          old=files(pathlib.Path(os.environ['RUNNER_TEMP'])/'baseline')
+          new=files(pathlib.Path('_site'))
+          print('Counts',len(old),len(new),'Missing',sorted(old.keys()-new.keys())[:20],'Added',sorted(new.keys()-old.keys())[:20])
+          changed=[f for f in sorted(old.keys() & new.keys()) if old[f].read_bytes()!=new[f].read_bytes()]
+          print('Changed',len(changed),changed[:60])
+          for f in changed[:50]:
+              if f.endswith(('.html','.xml','.css','.json','.txt')):
+                  a,b=[x[f].read_text().splitlines() for x in (old,new)]
+                  print('Diff',f,[l[:180] for l in difflib.unified_diff(a,b,n=0) if l.startswith(('+','-'))][2:8])
+          PY
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -35,7 +61,6 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y fonts-liberation
-          sudo chown -R "$USER" _site/assets/images/social
           npm install --prefix "$RUNNER_TEMP/cards" --ignore-scripts --no-audit --no-fund @napi-rs/canvas@0.1.80 cheerio@1.0.0
           NODE_PATH="$RUNNER_TEMP/cards/node_modules" node _tools/build-social.cjs
       - uses: actions/upload-pages-artifact@v5
