@@ -4,6 +4,7 @@ alternate: /fr/a-propos/
 layout: single
 title: About me
 description: Matt Bennett is a Canadian living in the Quad Cities. After twenty years as a pastor, he works in digital marketing and writes about faith, persuasion and money.
+redirect_from: /update/2026/02/08/welcome-to-jekyll.html
 permalink: /about/
 ---
 Hi, I’m Matt Bennett.
