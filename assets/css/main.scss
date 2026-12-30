@@ -19,7 +19,7 @@ body {
   color: var(--text);
   font: 1rem/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
-.wrap { width: 86%; max-width: 1080px; margin-inline: auto; }
+.wrap { --wrap-width: min(86%, 1080px); width: var(--wrap-width); margin-inline: auto; }
 a { color: var(--ink); text-underline-offset: .25em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -29,21 +29,18 @@ a:hover { color: var(--accent); }
 .mast, .brand, nav, .colophon { display: flex; align-items: center; }
 .mast, .colophon { justify-content: space-between; }
 html { scroll-padding-top: 5rem; }
+/* Align the links with the page while the progress track spans the viewport. */
+.mast.wrap {
+  width: 100%;
+  padding-inline: calc((100% - var(--wrap-width)) / 2);
+}
 .mast {
   position: sticky;
   top: 0;
   z-index: 3;
   padding-block: .85rem;
   background: var(--paper);
-}
-.mast::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  box-shadow: 0 0 0 100vmax var(--paper);
-  clip-path: inset(0 -100vmax);
-  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 -1px var(--rule);
 }
 .to-top {
   display: grid;
@@ -170,7 +167,7 @@ h1, h2, h3 { font: normal 2rem/1.1 var(--serif); color: var(--ink); letter-spaci
 .reader pre { overflow-x: auto; }
 .reader blockquote { border-left: 3px solid var(--accent); padding-left: 1em; margin-inline: 0; }
 @media (max-width: 760px) {
-  .wrap { width: 89%; }
+  .wrap { --wrap-width: 89%; }
 
   .brand { font-size: 1.25rem; gap: .5rem; }
   .brand span { width: 2.1rem; line-height: 2.1rem; font-size: .88rem; }
@@ -310,18 +307,21 @@ html { scroll-padding-bottom: var(--consent-height, 0px); }
   font: 1rem/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   overflow-wrap: anywhere;
 }
-.reading-progress {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 4;
-  height: 3px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
+.reading-track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--rule);
   pointer-events: none;
 }
+.reading-progress {
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
 @media (prefers-reduced-motion: reduce) {
-  .reading-progress { display: none; }
+  .reading-track { display: none; }
 }
 .private-reply { margin: 0 0 2rem; }
 .private-reply a { display: inline-block; color: var(--accent); font-weight: 600; }

@@ -19,4 +19,7 @@
   </nav>
   {% assign other_ui = site.data.navigation[ui.other] %}
   <a class="language" data-event="language_switch" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>
+  {% if page.collection == 'posts' %}
+    <div class="reading-track" aria-hidden="true"><div class="reading-progress"></div></div>
+  {% endif %}
 </header>
