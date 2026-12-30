@@ -125,8 +125,8 @@
       "about": {
         "@type": "CreativeWork",
         "name": {{ work.title | jsonify }},
-        "author": { "@type": "Person", "name": {{ work.author | jsonify }} },
-        "inLanguage": "en"
+        {% if work.author %}"author": { "@type": "Person", "name": {{ work.author | jsonify }} },{% endif %}
+        "inLanguage": {{ work.lang | default: 'en' | jsonify }}
       }
       {% elsif page.url == ui.about %}
       "@type": "ProfilePage",
