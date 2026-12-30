@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -28,9 +28,9 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: Build and verify social previews
         run: |
           sudo apt-get update -qq
@@ -38,7 +38,7 @@ jobs:
           sudo chown -R "$USER" _site/assets/images/social
           npm install --prefix "$RUNNER_TEMP/cards" --ignore-scripts --no-audit --no-fund @napi-rs/canvas@0.1.80 cheerio@1.0.0
           NODE_PATH="$RUNNER_TEMP/cards/node_modules" node _tools/build-social.cjs
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
   deploy:
@@ -53,4 +53,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
