@@ -6,13 +6,13 @@ layout: default
 <main class="reader wrap selection" id="main">
   <article>
     <a class="label" href="{{ ui.notebook | relative_url }}">{{ ui.commonplace }}</a>
-    <h1 lang="en">{{ work.title | escape }}</h1>
-    <p class="work-author">{{ work.author | escape }}</p>
+    <h1 lang="{{ work.lang | default: 'en' }}">{{ work.title | escape }}</h1>
+    <p class="work-author">{{ page.attribution | default: work.author | escape }}</p>
     <figure>
-      <blockquote lang="en" cite="{{ work.url | escape }}">{{ work.excerpt | strip | escape | newline_to_br }}</blockquote>
+      <blockquote lang="{{ work.lang | default: 'en' }}" cite="{{ work.url | escape }}">{{ work.excerpt | strip | escape | newline_to_br }}</blockquote>
       <figcaption>
-        <cite lang="en">{{ work.source | escape }}</cite>
-        <a href="{{ work.url | escape }}" hreflang="en">{% if work.book %}{{ ui.book_link }}{% else %}{{ ui.poem_link }}{% endif %} ↗</a>
+        <cite lang="{% if page.source %}{{ page.locale }}{% else %}en{% endif %}">{{ page.source | default: work.source | escape }}</cite>
+        <a href="{{ work.url | escape }}" hreflang="en">{% if page.source_link %}{{ page.source_link | escape }}{% elsif work.book %}{{ ui.book_link }}{% else %}{{ ui.poem_link }}{% endif %} ↗</a>
       </figcaption>
     </figure>
     <h2 class="label">{{ ui.kept }}</h2>
