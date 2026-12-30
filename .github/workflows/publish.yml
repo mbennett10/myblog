@@ -24,11 +24,6 @@ jobs:
           updated=$(TZ=America/Chicago git log -1 --format=%cd --date=format-local:%Y-%m-%d -- _data/lately.yml)
           test -n "$updated"
           printf 'updated: "%s"\n' "$updated" > _data/lately_revision.yml
-      - uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
-      - run: sudo mv _site "$RUNNER_TEMP/baseline"
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
@@ -38,22 +33,6 @@ jobs:
           JEKYLL_ENV: production
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bundle exec jekyll build --trace
-      - name: Compare rendered site with Pages
-        run: |
-          python3 - <<'PY'
-          import pathlib, os, difflib, re
-          def files(root):
-              return {str(p.relative_to(root)):p for p in root.rglob('*') if p.is_file()}
-          old=files(pathlib.Path(os.environ['RUNNER_TEMP'])/'baseline')
-          new=files(pathlib.Path('_site'))
-          print('Counts',len(old),len(new),'Missing',sorted(old.keys()-new.keys())[:20],'Added',sorted(new.keys()-old.keys())[:20])
-          changed=[f for f in sorted(old.keys() & new.keys()) if old[f].read_bytes()!=new[f].read_bytes()]
-          print('Changed',len(changed),changed[:60])
-          for f in changed[:50]:
-              if f.endswith(('.html','.xml','.css','.json','.txt')):
-                  a,b=[x[f].read_text().splitlines() for x in (old,new)]
-                  print('Diff',f,[l[:180] for l in difflib.unified_diff(a,b,n=0) if l.startswith(('+','-'))][2:8])
-          PY
       - uses: actions/setup-node@v7
         with:
           node-version: 24
