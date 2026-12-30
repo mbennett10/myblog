@@ -13,6 +13,7 @@ plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
   - jekyll-feed
+  - jekyll-redirect-from
   - jekyll-sitemap
 
 author:
