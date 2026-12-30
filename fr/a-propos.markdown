@@ -4,6 +4,7 @@ layout: single
 locale: fr-CA
 alternate: /about/
 permalink: /fr/a-propos/
+redirect_from: /fr/bienvenue/
 title: À propos de moi
 description: Canadien établi dans les Quad Cities, Matt Bennett a été pasteur pendant vingt ans. Il travaille en marketing numérique et écrit sur la foi, la persuasion et l’argent.
 ---
