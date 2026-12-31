@@ -50,7 +50,7 @@ Jusqu’à tout récemment, ça faisait des années que je n’avais pas publié
 
 J’écris en français et en anglais. Je tiens aussi un [carnet]({{ '/fr/carnet/' | relative_url }}) où je rassemble des textes que j’aimerais pouvoir retrouver facilement.
 
-Si un texte vous fait réfléchir ou si vous pensez que quelque chose m’a échappé, [écrivez-moi](mailto:{{ site.email }}). J’aimerais vous lire.
+Si un texte vous fait réfléchir ou si vous pensez que quelque chose m’a échappé, <a class="email-note" href="mailto:{{ site.email }}">{% include link-icon.html name='Email' %}écrivez-moi</a>. J’aimerais vous lire.
 
 ## Par où commencer?
 

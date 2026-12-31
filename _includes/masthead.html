@@ -7,7 +7,9 @@
     <a href="{{ ui.notebook | relative_url }}"{% if page.layout == 'commonplace' %} aria-current="page"{% endif %}>{{ ui.commonplace }}</a>
     <a href="{% if locale == 'fr-CA' %}{{ '/fr/ces-temps-ci/' | relative_url }}{% else %}{{ '/lately/' | relative_url }}{% endif %}"{% if page.lately %} aria-current="page"{% endif %}>{% if locale == 'fr-CA' %}Ces temps-ci{% else %}Lately{% endif %}</a>
     <a href="{{ ui.about | relative_url }}">{{ ui.about_label }}</a>
-    <a class="contact" aria-label="{{ ui.contact }}" href="mailto:{{ site.email }}"><span class="contact-text">{{ ui.contact }}</span><span aria-hidden="true">↗</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+    <a class="contact" aria-label="{{ ui.contact }}" href="mailto:{{ site.email }}">
+      {% include link-icon.html name='Email' %}<span>{{ ui.contact }}</span>
+    </a>
     {% if page.collection == 'posts' %}
       <a class="to-top" href="#top" aria-label="{{ ui.top }}" title="{{ ui.top }}" hidden>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -18,7 +20,13 @@
     {% endif %}
   </nav>
   {% assign other_ui = site.data.navigation[ui.other] %}
-  <a class="language" data-event="language_switch" lang="{{ ui.other }}" hreflang="{{ ui.other }}" href="{{ page.alternate | default: other_ui.home | relative_url }}">{{ ui.switch }}</a>
+  <a class="language" data-event="language_switch" lang="{{ ui.other }}" hreflang="{{ ui.other }}"
+     href="{{ page.alternate | default: other_ui.home | relative_url }}"
+     aria-label="{{ ui.translation }}" title="{{ ui.translation }}">
+    {% include link-icon.html name='Globe' %}
+    <span aria-hidden="true" lang="en-CA">EN</span>
+    <span aria-hidden="true" lang="fr-CA">FR</span>
+  </a>
   {% if page.collection == 'posts' %}
     <div class="reading-track" aria-hidden="true"><div class="reading-progress"></div></div>
   {% endif %}

@@ -1,7 +1,7 @@
 <h2>{% if page.locale == 'fr-CA' %}Sur les réseaux sociaux{% else %}Find me on social media{% endif %}</h2>
-<p>
+<ul class="about-social">
   {% for link in site.author.links %}
     {% if link.label == 'Email' %}{% continue %}{% endif %}
-    <a href="{{ link.url | escape }}">{{ link.label }}</a>{% unless forloop.last %} · {% endunless %}
+    <li><a href="{{ link.url | escape }}">{% include link-icon.html name=link.label %}{{ link.label }}</a></li>
   {% endfor %}
-</p>
+</ul>

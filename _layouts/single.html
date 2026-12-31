@@ -27,7 +27,7 @@ layout: default
   </article>
   {% if page.collection == 'posts' %}
     <p class="private-reply">{{ ui.invitation }}
-      <a href="mailto:{{ site.email }}?subject={{ page.title | url_encode | replace: '+', '%20' }}">{{ ui.private }}</a>
+      <a href="mailto:{{ site.email }}?subject={{ page.title | url_encode | replace: '+', '%20' }}">{% include link-icon.html name='Email' %}{{ ui.private }}</a>
     </p>
     {% include subscribe.html %}
     {% include share.html %}

@@ -3,9 +3,9 @@
   <nav aria-label="{{ ui.connect }}">
     {% for link in site.author.links %}
       {% unless link.label == 'Email' or link.label == 'LinkedIn' or link.label == 'Bluesky' %}{% continue %}{% endunless %}
-      <a href="{{ link.url }}">{% if link.label == 'Email' %}{{ ui.email }}{% else %}{{ link.label }}{% endif %}</a>
+      <a href="{{ link.url }}">{% include link-icon.html name=link.label %}{% if link.label == 'Email' %}{{ ui.email }}{% else %}{{ link.label }}{% endif %}</a>
     {% endfor %}
-    <a data-event="rss_click" href="{{ ui.feed | relative_url }}">RSS</a>
+    <a data-event="rss_click" href="{{ ui.feed | relative_url }}">{% include link-icon.html name='RSS' %}RSS</a>
     {% if analytics_enabled %}
       <button type="button" id="analytics-settings" aria-controls="analytics-choice" hidden>{{ ui.cookies }}</button>
     {% endif %}

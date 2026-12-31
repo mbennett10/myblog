@@ -30,6 +30,7 @@
     {% if locale == 'fr-CA' %}{% assign section = 'Billets' %}{% else %}{% assign section = 'Essays' %}{% endif %}
   {% endunless %}
   {% case section %}
+    {% when 'faith' %}{% if locale == 'fr-CA' %}{% assign section = 'Foi' %}{% else %}{% assign section = 'Faith' %}{% endif %}
     {% when 'church-planting' %}{% assign section = 'Church planting' %}
     {% when 'implantation-eglise' %}{% assign section = 'Implantation d’églises' %}
     {% when 'update' %}{% if locale == 'fr-CA' %}{% assign section = 'Actualités' %}{% else %}{% assign section = 'Updates' %}{% endif %}

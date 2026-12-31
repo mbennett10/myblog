@@ -49,7 +49,7 @@ Writing has a way of exposing the difference between having an opinion about som
 
 I write in English and French. I also keep a [commonplace book]({{ '/commonplace/' | relative_url }}) of things other people have written that I want to be able to find again.
 
-If something you read here gets you thinking, or if you think I’ve missed something, [send me a note](mailto:{{ site.email }}). I’d love to hear from you.
+If something you read here gets you thinking, or if you think I’ve missed something, <a class="email-note" href="mailto:{{ site.email }}">{% include link-icon.html name='Email' %}send me a note</a>. I’d love to hear from you.
 
 ## Start here
 

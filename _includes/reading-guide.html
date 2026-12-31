@@ -9,7 +9,7 @@
     </svg>
     {% if minutes == 1 %}{{ ui.minute }}{% else %}{{ ui.minutes | replace: '%n', minutes }}{% endif %}
     {% if page.alternate %}
-      <a lang="{{ ui.other }}" hreflang="{{ ui.other }}" data-event="language_switch" href="{{ page.alternate | relative_url }}">{{ ui.translation }}</a>
+      <a lang="{{ ui.other }}" hreflang="{{ ui.other }}" data-event="language_switch" href="{{ page.alternate | relative_url }}">{% include link-icon.html name='Globe' %}{{ ui.translation }}</a>
     {% endif %}
   </div>
   {% assign overview = page.takeaway | default: page.description %}
