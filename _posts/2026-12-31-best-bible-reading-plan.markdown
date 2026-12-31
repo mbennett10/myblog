@@ -16,6 +16,7 @@ takeaway: "Why I read the Bible, how I make time for the Gospels every day and a
 categories: [faith]
 permalink: /best-bible-reading-plan/
 alternate: /fr/meilleur-plan-lecture-bible/
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5xypyfiqc2j
 ---
 
 It's that time of year again when many Christians resolve to read their Bibles more consistently. For some, the goal is to read through the entire Bible in a year. For others, it's simply to develop the habit of reading their Bible every day.

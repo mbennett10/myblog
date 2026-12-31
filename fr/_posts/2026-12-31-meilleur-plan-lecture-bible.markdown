@@ -17,6 +17,7 @@ takeaway: "Pourquoi je lis la Bible, comment je fais une place aux Évangiles ch
 categories: [faith]
 permalink: /fr/meilleur-plan-lecture-bible/
 alternate: /best-bible-reading-plan/
+bluesky_post: https://bsky.app/profile/mattbennett.ca/post/3n5xyr4bh4c2j
 ---
 
 Nous voilà de nouveau à cette période de l’année où bon nombre de chrétiens prennent la résolution de lire leur Bible plus régulièrement. Pour certains, l’objectif est de lire la Bible au complet en un an. Pour d’autres, il s’agit tout simplement de prendre l’habitude de lire leur Bible tous les jours.
