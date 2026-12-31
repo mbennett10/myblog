@@ -124,11 +124,11 @@ While I use Logos to keep track of my reading, you could accomplish much the sam
 
 If you'd like to try it, I've put together a printable version. It's undated, so you can start whenever you like. You can also check off each day's reading right in the PDF.
 
-<a class="plan-download" href="{{ page.pdf_url | relative_url }}" download="bible-reading-plan.pdf">{% include link-icon.html name='Download' %}Download the 365-day plan (PDF)</a>
+<a class="plan-download" data-event="file_download" data-resource="bible_reading_plan" data-location="article_body" href="{{ page.pdf_url | relative_url }}" download="bible-reading-plan.pdf">{% include link-icon.html name='Download' %}Download the 365-day plan (PDF)</a>
 
 {% assign plan_signup = site.data.mailerlite['en-CA'] | strip %}
 {% unless plan_signup == empty %}
-<p class="plan-invitation">Want to read more? <a href="{{ plan_signup | escape }}" data-event="subscribe_click">{% include link-icon.html name='Email' %}Get my new essays by email</a>.</p>
+<p class="plan-invitation">Want to read more? <a href="{{ plan_signup | escape }}" data-event="subscribe_click" data-location="download_invitation">{% include link-icon.html name='Email' %}Get my new essays by email</a>.</p>
 {% endunless %}
 
 ## What if I fall behind in my Bible reading?

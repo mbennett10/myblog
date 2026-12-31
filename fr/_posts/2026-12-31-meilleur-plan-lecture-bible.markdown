@@ -125,11 +125,11 @@ Bien que j’utilise Logos pour faire le suivi de mes lectures, vous pourriez ar
 
 Si ça vous tente de l’essayer, j’ai préparé une version à imprimer. Comme il n’y a pas de dates, vous pouvez commencer quand vous voulez. Vous pouvez aussi cocher vos lectures directement dans le PDF.
 
-<a class="plan-download" href="{{ page.pdf_url | relative_url }}" download="plan-de-lecture-biblique.pdf">{% include link-icon.html name='Download' %}Télécharger le plan de 365 jours (PDF)</a>
+<a class="plan-download" data-event="file_download" data-resource="bible_reading_plan" data-location="article_body" href="{{ page.pdf_url | relative_url }}" download="plan-de-lecture-biblique.pdf">{% include link-icon.html name='Download' %}Télécharger le plan de 365 jours (PDF)</a>
 
 {% assign plan_signup = site.data.mailerlite['fr-CA'] | strip %}
 {% unless plan_signup == empty %}
-<p class="plan-invitation">Envie de me lire à nouveau? <a href="{{ plan_signup | escape }}" data-event="subscribe_click">{% include link-icon.html name='Email' %}Recevez mes prochains textes par courriel</a>.</p>
+<p class="plan-invitation">Envie de me lire à nouveau? <a href="{{ plan_signup | escape }}" data-event="subscribe_click" data-location="download_invitation">{% include link-icon.html name='Email' %}Recevez mes prochains textes par courriel</a>.</p>
 {% endunless %}
 
 ## Quoi faire si je prends du retard dans mon plan de lecture?

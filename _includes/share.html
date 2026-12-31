@@ -11,10 +11,10 @@
       </svg>
       {{ ui.copy }}
     </button>
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='LinkedIn' %}LinkedIn</a>
-    <a href="https://www.facebook.com/sharer/sharer.php?u={{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='Facebook' %}Facebook</a>
-    <a href="https://bsky.app/intent/compose?text={{ encoded_title }}%20{{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='Bluesky' %}Bluesky</a>
-    <a href="mailto:?subject={{ encoded_title }}&amp;body={{ encoded_url }}">{% include link-icon.html name='Email' %}{{ ui.email }}</a>
+    <a data-event="share" data-method="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='LinkedIn' %}LinkedIn</a>
+    <a data-event="share" data-method="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='Facebook' %}Facebook</a>
+    <a data-event="share" data-method="bluesky" href="https://bsky.app/intent/compose?text={{ encoded_title }}%20{{ encoded_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='Bluesky' %}Bluesky</a>
+    <a data-event="share" data-method="email" href="mailto:?subject={{ encoded_title }}&amp;body={{ encoded_url }}">{% include link-icon.html name='Email' %}{{ ui.email }}</a>
   </div>
   <div role="status" data-copied="{{ ui.copied }}"></div>
   <label hidden>{{ ui.manual_copy }}

@@ -19,6 +19,7 @@
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(data.url);
+      section.dispatchEvent(new Event('article:copied', { bubbles: true }));
       manual.hidden = true;
       status.textContent = status.dataset.copied;
       clearTimeout(timer);
@@ -33,6 +34,7 @@
     native.addEventListener('click', async () => {
       try {
         await navigator.share(data);
+        section.dispatchEvent(new Event('article:shared', { bubbles: true }));
       } catch (error) {
         if (error.name !== 'AbortError') showLink();
       }

@@ -8,6 +8,11 @@
   let started = false;
   const language = document.documentElement.lang;
   const essay = document.querySelector('article[data-essay]');
+  const context = { page_language: language };
+  if (essay) {
+    context.article_category = document.querySelector('meta[property="article:section"]')?.content;
+    if (essay.dataset.series) context.article_series = essay.dataset.series;
+  }
   let readTimer;
   let readSent = false;
   let choice;
@@ -15,14 +20,46 @@
 
   function gtag() { window.dataLayer.push(arguments); }
 
+  // Keep campaign labels only. Never forward arbitrary query strings or fragments.
+  function campaignLocation() {
+    const url = new URL(origin + location.pathname);
+    const query = new URLSearchParams(location.search);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
+      const value = query.get(key);
+      if (value && /^[\p{L}\p{N} ._~-]{1,100}$/u.test(value)) url.searchParams.set(key, value);
+    }
+    return url.href;
+  }
+
+  function trackShare(method) {
+    gtag('event', 'share', {
+      ...context, method, content_type: 'article', item_id: location.pathname,
+      link_location: 'article_end'
+    });
+  }
+
+  function copied() {
+    gtag('event', 'copy_link', { ...context, link_location: 'article_end' });
+  }
+
+  function shared() { trackShare('native'); }
+
   function trackLink(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
-    const link = event.target.closest('a[data-event]');
+    const link = event.target.closest('a[data-event], button[data-event]');
     if (!link || event.defaultPrevented) return;
-    gtag('event', link.dataset.event, {
-      page_language: language,
-      target_language: link.lang || language
-    });
+    const { event: name, method, resource, location: placement } = link.dataset;
+    if (name === 'share') return trackShare(method);
+    const params = { ...context, link_location: placement };
+    if (name === 'file_download') {
+      Object.assign(params, {
+        file_name: link.pathname.split('/').pop(), file_extension: 'pdf',
+        resource_name: resource, link_url: link.origin + link.pathname
+      });
+    } else if (['language_switch', 'subscribe_click', 'rss_click'].includes(name)) {
+      params.target_language = link.lang || language;
+    }
+    gtag('event', name, params);
   }
 
   function watchEssay() {
@@ -38,7 +75,7 @@
       if (visibleSeconds >= 30 && reachedDepth) {
         clearInterval(readTimer);
         readSent = true;
-        gtag('event', 'essay_read', { page_language: language });
+        gtag('event', 'essay_read', context);
       }
     }, 1000);
   }
@@ -46,6 +83,8 @@
   function start() {
     document.addEventListener('click', trackLink);
     document.addEventListener('auxclick', trackLink);
+    document.addEventListener('article:copied', copied);
+    document.addEventListener('article:shared', shared);
     watchEssay();
     if (started) return;
     started = true;
@@ -60,7 +99,9 @@
     gtag('config', id, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
+      ...context,
+      page_location: campaignLocation(),
+      page_referrer: document.referrer.split(/[?#]/)[0],
       content_group: language
     });
     const script = document.createElement('script');
@@ -72,6 +113,8 @@
   function stop() {
     document.removeEventListener('click', trackLink);
     document.removeEventListener('auxclick', trackLink);
+    document.removeEventListener('article:copied', copied);
+    document.removeEventListener('article:shared', shared);
     clearInterval(readTimer);
     readTimer = undefined;
     window['ga-disable-' + id] = true;

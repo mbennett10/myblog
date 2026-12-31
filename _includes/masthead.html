@@ -20,7 +20,7 @@
     {% endif %}
   </nav>
   {% assign other_ui = site.data.navigation[ui.other] %}
-  <a class="language" data-event="language_switch" lang="{{ ui.other }}" hreflang="{{ ui.other }}"
+  <a class="language" data-event="language_switch" data-location="header" lang="{{ ui.other }}" hreflang="{{ ui.other }}"
      href="{{ page.alternate | default: other_ui.home | relative_url }}"
      aria-label="{{ ui.translation }}" title="{{ ui.translation }}">
     {% include link-icon.html name='Globe' %}

@@ -5,16 +5,16 @@
     {% if locale == 'fr-CA' %}
       <h2 id="subscribe-heading">Mes textes par courriel</h2>
       <p>Je vous écrirai quand je publierai un nouveau texte en français. Vous pourrez vous désabonner en tout temps.</p>
-      <a class="subscribe-link" data-event="subscribe_click" href="{{ signup | escape }}">{% include link-icon.html name='Email' %}M’abonner</a>
-      {% if other_signup != empty %}<a lang="{{ ui.other }}" data-event="subscribe_click" href="{{ other_signup | escape }}">{% include link-icon.html name='Email' %}Subscribe in English</a>{% endif %}
+      <a class="subscribe-link" data-location="{% if page.layout == 'home' %}homepage{% else %}article_end{% endif %}" data-event="subscribe_click" href="{{ signup | escape }}">{% include link-icon.html name='Email' %}M’abonner</a>
+      {% if other_signup != empty %}<a data-location="alternate_language" lang="{{ ui.other }}" data-event="subscribe_click" href="{{ other_signup | escape }}">{% include link-icon.html name='Email' %}Subscribe in English</a>{% endif %}
     {% else %}
       <h2 id="subscribe-heading">Get new essays by email</h2>
       <p>I’ll send you a note when I publish a new essay in English. You can unsubscribe anytime.</p>
-      <a class="subscribe-link" data-event="subscribe_click" href="{{ signup | escape }}">{% include link-icon.html name='Email' %}Subscribe</a>
-      {% if other_signup != empty %}<a lang="{{ ui.other }}" data-event="subscribe_click" href="{{ other_signup | escape }}">{% include link-icon.html name='Email' %}M’abonner en français</a>{% endif %}
+      <a class="subscribe-link" data-location="{% if page.layout == 'home' %}homepage{% else %}article_end{% endif %}" data-event="subscribe_click" href="{{ signup | escape }}">{% include link-icon.html name='Email' %}Subscribe</a>
+      {% if other_signup != empty %}<a data-location="alternate_language" lang="{{ ui.other }}" data-event="subscribe_click" href="{{ other_signup | escape }}">{% include link-icon.html name='Email' %}M’abonner en français</a>{% endif %}
     {% endif %}
     {% if page.layout == 'home' %}
-      <a data-event="rss_click" href="{{ ui.feed | relative_url }}">{% include link-icon.html name='RSS' %}{{ ui.follow_feed }}</a>
+      <a data-event="rss_click" data-location="homepage" href="{{ ui.feed | relative_url }}">{% include link-icon.html name='RSS' %}{{ ui.follow_feed }}</a>
     {% endif %}
   </section>
 {% endunless %}

@@ -4,7 +4,7 @@ layout: default
 {% assign locale = page.locale | default: 'en-CA' %}
 {% assign ui = site.data.navigation[locale] %}
 <main id="main" class="reader wrap">
-  <article{% if page.collection == 'posts' %} data-essay{% endif %}>
+  <article{% if page.collection == 'posts' %} data-essay data-series="{{ page.series | escape }}"{% endif %}>
     {% if page.date %}
       <div class="label">
         {% include date.html date=page.date %}
