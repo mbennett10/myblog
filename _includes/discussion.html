@@ -4,7 +4,7 @@
   data-reply="{{ ui.reply }}" data-likes="{{ ui.likes }}">
   <h2 class="label" id="discussion-title">{{ ui.discussion }}</h2>
   <div class="share-actions">
-    <button type="button" hidden data-loading="{{ ui.loading }}" aria-controls="thread">{{ ui.load }}</button>
+    <button type="button" hidden data-loading="{{ ui.loading }}" aria-controls="thread">{% include link-icon.html name='Replies' %}{{ ui.load }}</button>
     <a data-post href="{{ page.bluesky_post | escape }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='Bluesky' %}{{ ui.respond }} ↗</a>
   </div>
   <p class="discussion-note">{{ ui.privacy }}</p>
