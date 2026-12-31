@@ -11,4 +11,4 @@
     <button type="button" data-choice="no">{{ ui.decline }}</button>
   </div>
 </section>
-<script defer src="{{ '/assets/js/analytics.js' | relative_url }}" data-id="{{ ga_id | escape }}" data-origin="{{ site.url | escape }}"></script>
+<script defer src="{{ '/assets/js/analytics.js' | relative_url }}" {% if page.newsletter_confirmation %}data-confirmation="true" {% endif %}data-id="{{ ga_id | escape }}" data-origin="{{ site.url | escape }}"></script>

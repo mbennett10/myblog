@@ -26,7 +26,7 @@ en-CA:
   follow_feed: Follow by RSS
   question: May I use Google Analytics cookies?
   learn: What I measure
-  details: If you accept, Google receives information about your browser, how you found the site, pages visited and reading progress. I also measure sharing, copying links and clicks on PDF, discussion, subscription, language, RSS and external links. You can change your choice in the footer.
+  details: If you accept, Google receives information about your browser, how you found the site, pages visited and reading progress. I also measure sharing, copying links and clicks on PDF, discussion, subscription, language, RSS and external links. For seven days, this browser can match a subscription click to a confirmation without sharing your email address with Google. You can change your choice in the footer.
   accept: Accept
   decline: Decline
   home: /
@@ -92,7 +92,7 @@ fr-CA:
   follow_feed: Suivre par RSS
   question: Puis-je utiliser les témoins de Google Analytics?
   learn: Ce que je mesure
-  details: Si vous acceptez, Google reçoit des renseignements sur votre navigateur, la façon dont vous avez trouvé le site, les pages consultées et votre progression de lecture. Je mesure aussi le partage et la copie de liens, les clics sur les liens externes et les boutons de téléchargement, de discussion, d’abonnement, de langue et de flux RSS. Vous pouvez changer d’avis au bas de la page.
+  details: Si vous acceptez, Google reçoit des renseignements sur votre navigateur, la façon dont vous avez trouvé le site, les pages consultées et votre progression de lecture. Je mesure aussi le partage et la copie de liens, les clics sur les liens externes et les boutons de téléchargement, de discussion, d’abonnement, de langue et de flux RSS. Pendant sept jours, ce navigateur peut associer un clic d’abonnement à sa confirmation sans transmettre votre adresse courriel à Google. Vous pouvez changer d’avis au bas de la page.
   accept: Accepter
   decline: Refuser
   home: /fr/

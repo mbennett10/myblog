@@ -1,5 +1,5 @@
 (() => {
-  const { id, origin } = document.currentScript.dataset;
+  const { id, origin, confirmation } = document.currentScript.dataset;
   if (location.origin !== origin || !/^G-[A-Z0-9]+$/.test(id)) return;
 
   const panel = document.getElementById('analytics-choice');
@@ -31,6 +31,44 @@
     return url.href;
   }
 
+  const signupKey = lang => 'mb-signup-v1-' + lang;
+  const languages = ['en-CA', 'fr-CA'];
+  const maxAge = 7 * 86400000;
+  const redirected = confirmation && new URLSearchParams(location.search).get('via') === 'mailerlite';
+  if (confirmation && (location.search || location.hash)) {
+    history.replaceState(history.state, '', location.pathname);
+  }
+
+  function rememberSignup(params) {
+    const source = new URL(document.querySelector('link[rel=canonical]').href).pathname;
+    try {
+      localStorage.setItem(signupKey(params.target_language), JSON.stringify({
+        time: Date.now(), source, placement: params.link_location,
+        category: context.article_category, series: context.article_series
+      }));
+    } catch { /* Storage is optional. */ }
+  }
+
+  // A redirect is a browser-side signal, not proof of subscriber status.
+  function checkSignup(lang) {
+    const pending = signupKey(lang);
+    try {
+      const raw = localStorage.getItem(pending);
+      if (!raw) return;
+      const signup = JSON.parse(raw);
+      const age = Date.now() - signup.time;
+      const valid = age >= 0 && age <= maxAge;
+      if (valid && !(redirected && lang === language)) return;
+      localStorage.removeItem(pending);
+      if (!valid || localStorage.getItem(key) !== 'yes') return;
+      gtag('event', 'newsletter_signup', {
+        ...context, method: 'mailerlite', target_language: lang,
+        signup_source_page: signup.source, link_location: signup.placement,
+        article_category: signup.category, article_series: signup.series
+      });
+    } catch { /* Skip attribution when storage is unavailable or malformed. */ }
+  }
+
   function trackShare(method) {
     gtag('event', 'share', {
       ...context, method, content_type: 'article', item_id: location.pathname,
@@ -58,6 +96,7 @@
       });
     } else if (['language_switch', 'subscribe_click', 'rss_click'].includes(name)) {
       params.target_language = link.lang || language;
+      if (name === 'subscribe_click') rememberSignup(params);
     }
     gtag('event', name, params);
   }
@@ -101,9 +140,13 @@
       allow_ad_personalization_signals: false,
       ...context,
       page_location: campaignLocation(),
-      page_referrer: document.referrer.split(/[?#]/)[0],
+      page_referrer: confirmation ? '' : document.referrer.split(/[?#]/)[0],
       content_group: language
     });
+    for (const lang of languages) {
+      if (navigator.locks) navigator.locks.request(signupKey(lang), () => checkSignup(lang));
+      else checkSignup(lang);
+    }
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -111,6 +154,7 @@
   }
 
   function stop() {
+    try { languages.forEach(lang => localStorage.removeItem(signupKey(lang))); } catch { /* Storage blocked. */ }
     document.removeEventListener('click', trackLink);
     document.removeEventListener('auxclick', trackLink);
     document.removeEventListener('article:copied', copied);

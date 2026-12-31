@@ -4,6 +4,7 @@
 {% assign seo_description = description | escape %}
 {% comment %}seo_title overrides only the document title. Keep editorial titles on social cards and in feeds.{% endcomment %}
 <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% else %}{{ page_title }}{% unless page.layout == 'home' %} - {{ site.title | escape }}{% endunless %}{% endif %}</title>
+{% if page.newsletter_confirmation %}<meta name="robots" content="noindex">{% endif %}
 <meta name="description" content="{{ seo_description }}">
 <meta name="author" content="{{ site.author.name | escape }}">
 <link rel="canonical" href="{{ canonical | escape }}">
