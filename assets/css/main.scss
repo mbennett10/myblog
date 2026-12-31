@@ -359,6 +359,9 @@ html { scroll-padding-bottom: var(--consent-height, 0px); }
 }
 
 #discussion { border-bottom: 1px solid var(--rule); margin-bottom: 2rem; padding-bottom: 1rem; }
+@media (max-width: 480px) {
+  #discussion .share-actions { grid-template-columns: 1fr; }
+}
 #discussion button:not([hidden]) { background: var(--ink); color: var(--paper); }
 #discussion button:not([hidden]):hover { background: var(--accent); }
 .discussion-note, .reply-author, #thread a, #thread span { font-size: .875rem; color: var(--muted); }
