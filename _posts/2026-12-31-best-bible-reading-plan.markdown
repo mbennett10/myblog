@@ -4,9 +4,10 @@ layout: single
 title: "What Is the Best Bible Reading Plan for the New Year?"
 seo_title: "Best Bible Reading Plan for the New Year (Free PDF)"
 description: "Read the Old Testament once and the New Testament four times a year in about 30 minutes a day. Download my free printable 365-day Bible reading plan."
-social_title: "My 365-Day Bible Reading Plan"
+social_title: "What’s the Best Bible Reading Plan?"
 social_card: reading-plan
-social_image_alt: "Matt Bennett beside the title “My 365-Day Bible Reading Plan” and a “Free printable PDF” label."
+social_image_alt: "Matt Bennett beside the title “What’s the Best Bible Reading Plan?” and a “Free printable PDF” label."
+pdf_title: "My 365-Day Bible Reading Plan"
 pdf_url: /assets/downloads/bible-reading-plan.pdf
 article_images:
   - /assets/images/reading-plan/en-16x9.jpg

@@ -5,9 +5,10 @@ locale: fr-CA
 title: "Quel est le meilleur plan de lecture de la Bible pour la nouvelle année?"
 seo_title: "Plan de lecture de la Bible en 365 jours (PDF gratuit)"
 description: "Lisez l’Ancien Testament une fois et le Nouveau Testament quatre fois par année. Téléchargez gratuitement mon plan de lecture biblique de 365 jours."
-social_title: "Mon plan de lecture biblique en 365 jours"
+social_title: "Quel est le meilleur plan de lecture de la Bible?"
 social_card: reading-plan
-social_image_alt: "Portrait de Matt Bennett à côté du titre « Mon plan de lecture biblique en 365 jours » et de la mention « PDF gratuit à imprimer »."
+social_image_alt: "Portrait de Matt Bennett à côté du titre « Quel est le meilleur plan de lecture de la Bible? » et de la mention « PDF gratuit à imprimer »."
+pdf_title: "Mon plan de lecture biblique en 365 jours"
 pdf_url: /assets/downloads/plan-de-lecture-biblique.pdf
 article_images:
   - /assets/images/reading-plan/fr-16x9.jpg

@@ -60,7 +60,7 @@
       {% if page.pdf_url %}
       "hasPart": {
         "@type": "DigitalDocument",
-        "name": {{ page.social_title | default: page.title | jsonify }},
+        "name": {{ page.pdf_title | default: page.title | jsonify }},
         "url": {{ page.pdf_url | absolute_url | jsonify }},
         "encodingFormat": "application/pdf",
         "inLanguage": {{ locale | jsonify }},
